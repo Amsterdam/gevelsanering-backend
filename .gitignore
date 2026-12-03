@@ -60,6 +60,7 @@ cover/
 # Django stuff:
 *.log
 local_settings.py
+private_media/
 
 # uv
 #   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.

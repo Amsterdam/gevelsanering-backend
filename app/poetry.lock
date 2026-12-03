@@ -761,6 +761,25 @@ argon2 = ["argon2-cffi (>=23.1.0)"]
 bcrypt = ["bcrypt (>=4.1.1)"]
 
 [[package]]
+name = "django-axes"
+version = "9.1.0"
+description = "Keep track of failed login attempts in Django-powered sites."
+optional = false
+python-versions = ">=3.11"
+groups = ["main"]
+files = [
+    {file = "django_axes-9.1.0-py3-none-any.whl", hash = "sha256:45898b0ab88b8a429d8cca0fac72fd3b000bd53989a4ee41e62fa9350fea2045"},
+    {file = "django_axes-9.1.0.tar.gz", hash = "sha256:cb28091b39a5d6d291ca049f2329f06f08c70dbba78627a42b59ae1e2defb906"},
+]
+
+[package.dependencies]
+asgiref = ">=3.6.0"
+django = ">=5.2"
+
+[package.extras]
+ipware = ["django-ipware (>=3)"]
+
+[[package]]
 name = "django-celery-beat"
 version = "2.9.0"
 description = "Database-backed Periodic Tasks."
@@ -2784,4 +2803,4 @@ dev = ["pytest", "setuptools"]
 [metadata]
 lock-version = "2.1"
 python-versions = "~=3.14"
-content-hash = "18d9d74a58d0a449eecea2fe96258e529bced9d84ff3e62650eb9a673f686196"
+content-hash = "7def9afc336cf116bea87ec7f2877d4433875bb7c929606eee9d4159e3080f1b"
