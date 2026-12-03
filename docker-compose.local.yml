@@ -1,0 +1,100 @@
+services:
+
+  gevelsanering-backend:
+    networks:
+      - gevelsanering_network
+    build: app
+    hostname: gevelsanering-backend
+    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-ams-woon/gevelsanering/backend}:${VERSION:-latest}
+    ports:
+      - 8080:8000
+      - 5678:5678
+    depends_on:
+      database:
+        condition: service_healthy
+      gevelsanering-redis:
+          condition: service_started
+    env_file:
+      - path: .env.template
+      - path: .env
+        required: false
+    entrypoint: /app/deploy/docker-entrypoint.sh
+    command: python -m debugpy --listen 0.0.0.0:5678 ./manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./app:/app
+    stdin_open: true
+    tty: true
+
+  gevelsanering-redis:
+    build: redis
+    environment:
+      - REDIS_PASSWORD=password
+      - REDIS_MAXMEM=100mb
+    networks:
+      - gevelsanering_network
+    ports:
+      - "6378:6379"
+
+  database:
+    networks:
+      - gevelsanering_network
+    image: postgis/postgis:15-3.7
+    shm_size: "512m"
+    ports:
+      - "6409:5432"
+    env_file:
+      - ./.env
+    volumes:
+      - postgresql-data:/var/lib/postgresql/data
+    healthcheck:
+      # Note: in order to use var ${DATABASE_USER} it has to be in .env, not .env.template or .env.local
+      test: ["CMD-SHELL", "su -c 'pg_isready -U ${DATABASE_USER} -h localhost' postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+#  gevelsanering_celery_worker:
+#    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-salmagundi/zaken-backend}:${VERSION:-latest}
+#    container_name: gevelsanering_celery_worker
+#    hostname: gevelsanering_celery_worker
+#    entrypoint: /app/deploy/docker-entrypoint.celery.sh
+#    command: bash -c "/app/deploy/celery.sh"
+#    volumes:
+#      - ./app:/app
+#    depends_on:
+#      - gevelsanering-backend
+#      - database
+#      - gevelsanering-redis
+#    env_file:
+#      - path: .env.template
+#      - path: .env
+#        required: false
+#    networks:
+#      - gevelsanering_network
+#    restart: on-failure
+#
+#  gevelsanering_celery_beat:
+#    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-salmagundi/zaken-backend}:${VERSION:-latest}
+#    container_name: gevelsanering_celery_beat
+#    hostname: gevelsanering_celery_beat
+#    entrypoint: /app/deploy/docker-entrypoint.celery.sh
+#    command: bash -c "watchmedo auto-restart --directory=/app --pattern='*.py;*.bpmn' --recursive -- celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
+#    volumes:
+#      - ./app:/app
+#    depends_on:
+#      - gevelsanering-backend
+#      - database
+#      - gevelsanering-redis
+#    env_file:
+#      - path: .env.template
+#      - path: .env
+#        required: false
+#    networks:
+#      - gevelsanering_network
+#    restart: on-failure
+
+networks:
+  gevelsanering_network:
+
+volumes:
+  postgresql-data:

@@ -56,20 +56,19 @@ INSTALLED_APPS = [
     # Third party apps
     "rest_framework",
     "rest_framework.authtoken",
-    "rest_framework.authtoken",
     "drf_spectacular",
     "drf_spectacular_sidecar",  # required for Django collectstatic discovery
     "django_extensions",
     "django_filters",
     "django_celery_beat",
     "django_celery_results",
-    "privates",
+    # "privates",
     "axes",
     # Health checks. (Expand when more services become available)
     "health_check",
-    "health_check.db",
-    "health_check.contrib.migrations",
-    "health_check.contrib.celery_ping",
+    # "health_check.db",
+    # "health_check.contrib.migrations",
+    # "health_check.contrib.celery_ping",
     # Apps
 ]
 
@@ -87,7 +86,7 @@ MIDDLEWARE = (
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
-    "apps.cases.middleware.SensitiveCaseMiddleware",
+    # "apps.cases.middleware.SensitiveCaseMiddleware",
 )
 
 STATICFILES_FINDERS = (
@@ -224,7 +223,7 @@ if LOCAL_DEVELOPMENT_AUTHENTICATION:
 AUTHENTICATION_BACKENDS = (
     "axes.backends.AxesBackend",
     "django.contrib.auth.backends.ModelBackend",
-    "apps.users.auth.AuthenticationBackend",
+    # "apps.users.auth.AuthenticationBackend",
 )
 
 AXES_RESET_ON_SUCCESS = True
