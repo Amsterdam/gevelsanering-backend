@@ -12,10 +12,10 @@ REGISTRY ?= 127.0.0.1:5001
 REPOSITORY ?= ams-woon/gevelsanering/backend
 VERSION ?= latest
 
-build:
+build: .env
 	$(dc) build
 
-test:
+test: .env
 	echo "No tests available"
 
 migrate:
@@ -45,3 +45,11 @@ refresh: reset build push deploy
 
 dev:
 	nohup kubycat kubycat-config.yaml > /dev/null 2>&1&
+
+.env: .env.template                  ## Create .env file from the template
+	@if [ -f ".env" ]; then \
+		echo "Destination file .env already exists. Skipping"; \
+	else \
+		echo "Copying .env.template >>> .env"; \
+		cp --backup --suffix=".backup" ".env.template" ".env"; \
+	fi
