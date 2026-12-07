@@ -16,8 +16,14 @@ Including another URLconf
 """
 
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import path
 
+def ok(request):
+    return HttpResponse("OK", status=200)
+
 urlpatterns = [
+    path("startup/", ok),
+    path("", ok),
     path("admin/", admin.site.urls),
 ]
