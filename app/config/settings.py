@@ -85,7 +85,6 @@ MIDDLEWARE = (
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",
-    # "apps.cases.middleware.SensitiveCaseMiddleware",
 )
 
 STATICFILES_FINDERS = (
@@ -164,7 +163,7 @@ DATABASES = {
 }
 
 
-# Authentication
+## Authentication
 """
 TODO: Only a few of these settings are actually used for our current flow,
 but the mozilla_django_oidc OIDCAuthenticationBackend required these to be set.
@@ -180,29 +179,17 @@ OIDC_OP_USER_ENDPOINT
 OIDC_RP_CLIENT_SECRET = os.environ.get("OIDC_RP_CLIENT_SECRET", None)
 OIDC_USE_NONCE = False
 
-OIDC_RP_CLIENT_ID = os.environ.get(
-    "OIDC_RP_CLIENT_ID", "TODO"
-)
-OIDC_OP_AUTHORIZATION_ENDPOINT = os.getenv(
-    "OIDC_OP_AUTHORIZATION_ENDPOINT",
-    "https://login.microsoftonline.com/72fca1b1-2c2e-4376-a445-294d80196804/oauth2/v2.0/authorize",
-)
-OIDC_OP_TOKEN_ENDPOINT = os.getenv(
-    "OIDC_OP_TOKEN_ENDPOINT",
-    "https://login.microsoftonline.com/72fca1b1-2c2e-4376-a445-294d80196804/oauth2/v2.0/token",
-)
-OIDC_OP_USER_ENDPOINT = os.getenv(
-    "OIDC_OP_USER_ENDPOINT", "https://graph.microsoft.com/oidc/userinfo"
-)
-OIDC_OP_JWKS_ENDPOINT = os.getenv(
-    "OIDC_OP_JWKS_ENDPOINT",
-    "https://login.microsoftonline.com/72fca1b1-2c2e-4376-a445-294d80196804/discovery/v2.0/keys",
-)
+# OIDC defaults
+tenant_id = "72fca1b1-2c2e-4376-a445-294d80196804"
+entra_base_url = f"https://login.microsoftonline.com/{tenant_id}/oauth2"
+
+OIDC_RP_CLIENT_ID = os.environ.get("OIDC_RP_CLIENT_ID", "TODO")
+OIDC_OP_AUTHORIZATION_ENDPOINT = os.getenv("OIDC_OP_AUTHORIZATION_ENDPOINT", f"{entra_base_url}/oauth2/v2.0/authorize")
+OIDC_OP_TOKEN_ENDPOINT = os.getenv("OIDC_OP_TOKEN_ENDPOINT", f"{entra_base_url}/oauth2/v2.0/token")
+OIDC_OP_USER_ENDPOINT = os.getenv("OIDC_OP_USER_ENDPOINT", "https://graph.microsoft.com/oidc/userinfo")
+OIDC_OP_JWKS_ENDPOINT = os.getenv("OIDC_OP_JWKS_ENDPOINT", f"{entra_base_url}/discovery/v2.0/keys")
 OIDC_RP_SIGN_ALGO = "RS256"
-OIDC_OP_ISSUER = os.getenv(
-    "OIDC_OP_ISSUER",
-    "https://sts.windows.net/72fca1b1-2c2e-4376-a445-294d80196804/",
-)
+OIDC_OP_ISSUER = os.getenv("OIDC_OP_ISSUER", f"https://sts.windows.net/{tenant_id}/")
 
 OIDC_TRUSTED_AUDIENCES = f"api://{OIDC_RP_CLIENT_ID}"
 OIDC_USE_PKCE = True
@@ -210,10 +197,7 @@ OIDC_RP_SCOPES = f"openid email api://{OIDC_RP_CLIENT_ID}/user_impersonation"
 
 LOGIN_URL = "/oidc/authenticate/"
 
-LOCAL_DEVELOPMENT_AUTHENTICATION = (
-    os.getenv("LOCAL_DEVELOPMENT_AUTHENTICATION", False) == "True"
-)
-
+LOCAL_DEVELOPMENT_AUTHENTICATION = os.getenv("LOCAL_DEVELOPMENT_AUTHENTICATION", False) == "True"
 if LOCAL_DEVELOPMENT_AUTHENTICATION:
     OIDC_AUTHENTICATION_CALLBACK_URL = "oidc-authenticate"
 
@@ -267,8 +251,8 @@ SESSION_SAVE_EVERY_REQUEST = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Caches
 
+# Caches
 def get_redis_url():
     REDIS_HOST = os.getenv("REDIS_HOST")
     REDIS_PORT = os.getenv("REDIS_PORT")
@@ -289,6 +273,8 @@ CACHES = {
     }
 }
 
+
+# Celery
 CELERY_TASK_TRACK_STARTED = True
 CELERY_BROKER_URL = get_redis_url()
 BROKER_URL = CELERY_BROKER_URL
