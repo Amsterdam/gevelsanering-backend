@@ -4,13 +4,11 @@ import socket
 from datetime import timedelta
 
 from django.utils.csp import CSP
-from dotenv import load_dotenv
 from pathlib import Path
 from .azure_settings import Azure
 
-azure = Azure()
 
-load_dotenv()
+azure = Azure()
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
