@@ -1,4 +1,5 @@
 import os
+import socket
 
 from datetime import timedelta
 
@@ -289,6 +290,25 @@ CACHES = {
         },
     }
 }
+
+CELERY_TASK_TRACK_STARTED = True
+CELERY_BROKER_URL = get_redis_url()
+BROKER_URL = CELERY_BROKER_URL
+CELERY_BROKER_CONNECTION_RETRY_ON_STARTUP = True
+BROKER_CONNECTION_MAX_RETRIES = None
+BROKER_CONNECTION_TIMEOUT = 120
+CELERY_RESULT_BACKEND = "django-db"
+CELERY_TASK_TIME_LIMIT = 30 * 60
+
+CELERY_BROKER_TRANSPORT_OPTIONS = {
+    "socket_keepalive": True,
+    "socket_keepalive_options": {
+        socket.TCP_KEEPIDLE: 60,
+        socket.TCP_KEEPCNT: 5,
+        socket.TCP_KEEPINTVL: 10,
+    },
+}
+
 
 # Settings for Content-Security-Policy header
 CONTENT_SECURITY_POLICY = {

@@ -53,26 +53,26 @@ services:
       timeout: 3s
       retries: 10
 
-#  gevelsanering_celery_worker:
-#    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-salmagundi/zaken-backend}:${VERSION:-latest}
-#    container_name: gevelsanering_celery_worker
-#    hostname: gevelsanering_celery_worker
-#    entrypoint: /app/deploy/docker-entrypoint.celery.sh
-#    command: bash -c "/app/deploy/celery.sh"
-#    volumes:
-#      - ./app:/app
-#    depends_on:
-#      - gevelsanering-backend
-#      - database
-#      - gevelsanering-redis
-#    env_file:
-#      - path: .env.template
-#      - path: .env
-#        required: false
-#    networks:
-#      - gevelsanering_network
-#    restart: on-failure
-#
+  gevelsanering_celery_worker:
+    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-ams-woon/gevelsanering/backend}:${VERSION:-latest}
+    container_name: gevelsanering_celery_worker
+    hostname: gevelsanering_celery_worker
+    entrypoint: /app/deploy/docker-entrypoint.celery.sh
+    command: bash -c "/app/deploy/celery.sh"
+    volumes:
+      - ./app:/app
+    depends_on:
+      - gevelsanering-backend
+      - database
+      - gevelsanering-redis
+    env_file:
+      - path: .env.template
+      - path: .env
+        required: false
+    networks:
+      - gevelsanering_network
+    restart: on-failure
+
 #  gevelsanering_celery_beat:
 #    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-salmagundi/zaken-backend}:${VERSION:-latest}
 #    container_name: gevelsanering_celery_beat
