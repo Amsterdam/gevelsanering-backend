@@ -17,14 +17,6 @@ class EventEmitterExistsError(BaseException):
     default_message = "Event Emitter exists"
 
 
-class MKSPermissionsError(BaseException):
-    default_message = "Je hebt geen rechten voor MKS"
-
-
-class DistrictNotFoundError(Exception):
-    pass
-
-
 def custom_exception_handler(exc, context):
     response = exception_handler(exc, context)
 
@@ -32,18 +24,6 @@ def custom_exception_handler(exc, context):
         return Response(
             {"message": "Deze taak is al eerder onvolledig afgerond."},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        )
-
-    if isinstance(exc, MKSPermissionsError):
-        return Response(
-            {"message": "Je hebt geen rechten voor MKS"},
-            status=status.HTTP_403_FORBIDDEN,
-        )
-
-    if isinstance(exc, DistrictNotFoundError):
-        return Response(
-            {"message": "Het stadsdeel voor dit adres is niet gevonden"},
-            status=status.HTTP_404_NOT_FOUND,
         )
 
     if isinstance(exc, RedisTimeoutError):
