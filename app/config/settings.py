@@ -36,7 +36,7 @@ SECURE_BROWSER_XSS_FILTER = True
 
 ALLOWED_HOSTS = ["*"]  # TODO limit allowed hostnames
 
-CORS_ORIGIN_WHITELIST = os.environ.get("CORS_ORIGIN_WHITELIST").split(",")
+CORS_ORIGIN_WHITELIST = os.environ.get("CORS_ORIGIN_WHITELIST", "").split(",")
 CORS_ORIGIN_ALLOW_ALL = False
 
 ROOT_URLCONF = "config.urls"
@@ -249,10 +249,10 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 STATIC_URL = "/static/"
-STATIC_ROOT = BASE_DIR / "static"
+STATIC_ROOT = BASE_DIR / ".." / "static"
 
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
+MEDIA_ROOT = BASE_DIR / ".." / "media"
 
 # Make sure that the folder is inside of the .gitignore file
 PRIVATE_MEDIA_ROOT = BASE_DIR / "private_media"
