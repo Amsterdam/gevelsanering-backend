@@ -73,25 +73,25 @@ services:
       - gevelsanering_network
     restart: on-failure
 
-#  gevelsanering_celery_beat:
-#    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-salmagundi/zaken-backend}:${VERSION:-latest}
-#    container_name: gevelsanering_celery_beat
-#    hostname: gevelsanering_celery_beat
-#    entrypoint: /app/deploy/docker-entrypoint.celery.sh
-#    command: bash -c "watchmedo auto-restart --directory=/app --pattern='*.py;*.bpmn' --recursive -- celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
-#    volumes:
-#      - ./app:/app
-#    depends_on:
-#      - gevelsanering-backend
-#      - database
-#      - gevelsanering-redis
-#    env_file:
-#      - path: .env.template
-#      - path: .env
-#        required: false
-#    networks:
-#      - gevelsanering_network
-#    restart: on-failure
+  gevelsanering_celery_beat:
+    image: ${REGISTRY:-127.0.0.1:5001}/${REPOSITORY:-ams-woon/gevelsanering/backend}:${VERSION:-latest}
+    container_name: gevelsanering_celery_beat
+    hostname: gevelsanering_celery_beat
+    entrypoint: /app/deploy/docker-entrypoint.celery.sh
+    command: bash -c "watchmedo auto-restart --directory=/app --pattern='*.py;*.bpmn' --recursive -- celery -A config beat -l info --scheduler django_celery_beat.schedulers:DatabaseScheduler"
+    volumes:
+      - ./app:/app
+    depends_on:
+      - gevelsanering-backend
+      - database
+      - gevelsanering-redis
+    env_file:
+      - path: .env.template
+      - path: .env
+        required: false
+    networks:
+      - gevelsanering_network
+    restart: on-failure
 
 networks:
   gevelsanering_network:
