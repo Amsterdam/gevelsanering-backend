@@ -69,6 +69,7 @@ INSTALLED_APPS = [
     # "health_check.contrib.migrations",
     # "health_check.contrib.celery_ping",
     # Apps
+    "apps.workflow",
 ]
 
 MIDDLEWARE = (
@@ -309,3 +310,7 @@ CONTENT_SECURITY_POLICY = {
         "style-src":        [CSP.SELF],
     }
 }
+
+
+# Workflow / BPMN
+BPMN_ROOT = BASE_DIR / "apps" / "workflow" / "bpmn_files"
