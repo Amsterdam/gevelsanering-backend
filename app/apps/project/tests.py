@@ -113,6 +113,62 @@ class ProjectAPITests(APITestCase):
         self.assertNotEqual(execution.contactpersoon_id, self.contact.pk)
         self.assertFalse(execution.uitvoeringsadres_set.exists())
 
+    def test_create_projects_with_existing_contact(self):
+        for model, url in (
+            (SaneringsProject, reverse("saneringsproject-list")),
+            (
+                UitvoeringsProject,
+                reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
+            ),
+        ):
+            for nested_contact in (
+                None,
+                {**self.contact_data, "naam": "Ignored"},
+                {"email": "invalid"},
+            ):
+                with self.subTest(model=model.__name__, contact=nested_contact):
+                    data = {
+                        "naam": "Nieuw project",
+                        "contactpersoon_id": self.contact.pk,
+                    }
+                    if nested_contact is not None:
+                        data["contactpersoon"] = nested_contact
+                    response = self.client.post(url, data, format="json")
+                    self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+                    project = model.objects.get(pk=response.data["id"])
+                    self.assertEqual(project.contactpersoon_id, self.contact.pk)
+                    self.assertEqual(
+                        response.data["contactpersoon"]["id"], self.contact.pk
+                    )
+                    self.assertNotIn("contactpersoon_id", response.data)
+                    if model is UitvoeringsProject:
+                        self.assertEqual(project.saneringsproject_id, self.project.pk)
+                    self.assertEqual(ContactPersoon.objects.count(), 1)
+                    self.contact.refresh_from_db()
+                    self.assertEqual(self.contact.naam, self.contact_data["naam"])
+
+    def test_invalid_contact_id_does_not_fall_back_to_nested_contact(self):
+        for url in (
+            reverse("saneringsproject-list"),
+            reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
+        ):
+            for contact_id in (self.contact.pk + 1, None, "invalid"):
+                with self.subTest(url=url, contact_id=contact_id):
+                    response = self.client.post(
+                        url,
+                        {
+                            "naam": "Nieuw project",
+                            "contactpersoon_id": contact_id,
+                            "contactpersoon": self.contact_data,
+                        },
+                        format="json",
+                    )
+                    self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                    self.assertIn("contactpersoon_id", response.data)
+                    self.assertEqual(ContactPersoon.objects.count(), 1)
+                    self.assertEqual(SaneringsProject.objects.count(), 2)
+                    self.assertEqual(UitvoeringsProject.objects.count(), 2)
+
     def test_list_executions_is_scoped_to_parent(self):
         response = self.client.get(
             reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk])
