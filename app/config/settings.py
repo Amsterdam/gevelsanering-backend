@@ -69,6 +69,8 @@ INSTALLED_APPS = [
     # "health_check.contrib.migrations",
     # "health_check.contrib.celery_ping",
     # Apps
+    "apps.adres",
+    "apps.project"
 ]
 
 MIDDLEWARE = (
