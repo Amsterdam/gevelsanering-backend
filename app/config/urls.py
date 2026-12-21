@@ -14,10 +14,20 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from rest_framework.routers import DefaultRouter
 
 from django.contrib import admin
 from django.http import HttpResponse
-from django.urls import path
+from django.urls import include, path
+
+from apps.adres.views import AddressViewSet
+from apps.project.views import SaneringsProjectViewSet, UitvoeringsProjectViewSet
+
+
+router = DefaultRouter()
+router.register("addresses", AddressViewSet, basename="addresses")
+router.register("saneringsprojecten", SaneringsProjectViewSet, basename="saneringsproject")
+router.register("uitvoeringsprojecten", UitvoeringsProjectViewSet, basename="uitvoeringsproject")
 
 def ok(request):
     return HttpResponse("OK", status=200)
@@ -26,4 +36,6 @@ urlpatterns = [
     path("startup/", ok),
     path("", ok),
     path("admin/", admin.site.urls),
+    # API Routing
+    path("api/v1/", include(router.urls)),
 ]

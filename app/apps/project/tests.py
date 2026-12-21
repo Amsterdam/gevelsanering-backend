@@ -1,3 +1,249 @@
-from django.test import TestCase
+from unittest.mock import patch
 
-# Create your tests here.
+from django.db import IntegrityError
+from django.urls import reverse
+from drf_spectacular.generators import SchemaGenerator
+from rest_framework import status
+from rest_framework.test import APITestCase
+
+from apps.adres.models import Address
+from apps.project.models import (
+    ContactPersoon,
+    SaneringsAdres,
+    SaneringsProject,
+    UitvoeringsAdres,
+    UitvoeringsProject,
+)
+
+
+class ProjectAPITests(APITestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.contact_data = {
+            "email": "contact@example.com",
+            "telefoon": "0201234567",
+            "naam": "Contact",
+            "rol": "Projectleider",
+        }
+        cls.contact = ContactPersoon.objects.create(**cls.contact_data)
+        cls.project = SaneringsProject.objects.create(
+            naam="Project A", contactpersoon=cls.contact
+        )
+        cls.other_project = SaneringsProject.objects.create(
+            naam="Project B", contactpersoon=cls.contact
+        )
+        cls.execution = UitvoeringsProject.objects.create(
+            saneringsproject=cls.project, contactpersoon=cls.contact
+        )
+        cls.other_execution = UitvoeringsProject.objects.create(
+            saneringsproject=cls.other_project, contactpersoon=cls.contact
+        )
+        cls.address = Address.objects.create(
+            bag_id="0000000000000001",
+            nummeraanduiding_id="0000000000000002",
+            street_name="Teststraat",
+            number=1,
+            postal_code="1000AA",
+            city="Amsterdam",
+        )
+        cls.project_address = SaneringsAdres.objects.create(
+            sanerings_project=cls.project, adres=cls.address, status="Nieuw"
+        )
+        SaneringsAdres.objects.create(
+            # Normaalgesproken komt een adres maar in 1 saneringsproject, maar dit is niet op DB nivo uitgesloten
+            sanerings_project=cls.other_project, adres=cls.address, status="Nieuw"
+        )
+        cls.execution_address = UitvoeringsAdres.objects.create(
+            uitvoerings_project=cls.execution,
+            sanerings_adres=cls.project_address,
+            status="In uitvoering",
+        )
+        UitvoeringsAdres.objects.create(
+            uitvoerings_project=cls.other_execution,
+            sanerings_adres=cls.project_address,
+            status="Afgerond",
+        )
+
+    def test_list_and_retrieve_projects(self):
+        for basename, project in (
+            ("saneringsproject", self.project),
+            ("uitvoeringsproject", self.execution),
+        ):
+            with self.subTest(basename=basename):
+                response = self.client.get(reverse(f"{basename}-list"), {"limit": 1})
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["count"], 2)
+                self.assertIsNotNone(response.data["next"])
+                self.assertEqual(response.data["results"][0]["id"], project.pk)
+                self.assertEqual(
+                    response.data["results"][0]["contactpersoon"]["email"],
+                    self.contact.email,
+                )
+                response = self.client.get(
+                    reverse(f"{basename}-detail", args=[project.pk])
+                )
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["id"], project.pk)
+
+    def test_create_saneringsproject_with_new_contact(self):
+        response = self.client.post(
+            reverse("saneringsproject-list"),
+            {"naam": "Nieuw project", "contactpersoon": self.contact_data},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        project = SaneringsProject.objects.get(pk=response.data["id"])
+        self.assertEqual(project.naam, "Nieuw project")
+        self.assertNotEqual(project.contactpersoon_id, self.contact.pk)
+        self.assertEqual(project.contactpersoon.email, self.contact_data["email"])
+        self.assertFalse(project.saneringsadres_set.exists())
+
+    def test_create_execution_under_parent_from_url(self):
+        response = self.client.post(
+            reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
+            {
+                "contactpersoon": self.contact_data,
+                "saneringsproject": self.other_project.pk,
+            },
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        execution = UitvoeringsProject.objects.get(pk=response.data["id"])
+        self.assertEqual(execution.saneringsproject_id, self.project.pk)
+        self.assertNotEqual(execution.contactpersoon_id, self.contact.pk)
+        self.assertFalse(execution.uitvoeringsadres_set.exists())
+
+    def test_list_executions_is_scoped_to_parent(self):
+        response = self.client.get(
+            reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk])
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["id"], self.execution.pk)
+
+    def test_address_lists_are_scoped_and_include_address_and_status(self):
+        for basename, project, link in (
+            ("saneringsproject", self.project, self.project_address),
+            ("uitvoeringsproject", self.execution, self.execution_address),
+        ):
+            with self.subTest(basename=basename):
+                response = self.client.get(
+                    reverse(f"{basename}-adressen", args=[project.pk])
+                )
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["count"], 1)
+                result = response.data["results"][0]
+                self.assertEqual(result["id"], link.pk)
+                self.assertEqual(result["status"], link.status)
+                if basename == "uitvoeringsproject":
+                    result = result["sanerings_adres"]
+                    self.assertEqual(result["id"], self.project_address.pk)
+                    self.assertEqual(result["status"], self.project_address.status)
+                self.assertEqual(result["adres"]["id"], self.address.pk)
+                self.assertEqual(
+                    result["adres"]["full_address"], self.address.full_address
+                )
+                self.assertEqual(result["adres"]["bag_id"], self.address.bag_id)
+
+    def test_empty_address_list(self):
+        self.execution.uitvoeringsadres_set.all().delete()
+        response = self.client.get(
+            reverse("uitvoeringsproject-adressen", args=[self.execution.pk])
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 0)
+        self.assertEqual(response.data["results"], [])
+
+    def test_invalid_contact_does_not_create_project_or_contact(self):
+        for url in (
+            reverse("saneringsproject-list"),
+            reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
+        ):
+            for contact in (None, {}, {**self.contact_data, "email": "invalid"}):
+                with self.subTest(url=url, contact=contact):
+                    data = {"naam": "Invalid"}
+                    if contact is not None:
+                        data["contactpersoon"] = contact
+                    response = self.client.post(url, data, format="json")
+                    self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                    self.assertIn("contactpersoon", response.data)
+                    self.assertEqual(ContactPersoon.objects.count(), 1)
+                    self.assertEqual(SaneringsProject.objects.count(), 2)
+                    self.assertEqual(UitvoeringsProject.objects.count(), 2)
+
+    def test_missing_name_does_not_create_contact(self):
+        response = self.client.post(
+            reverse("saneringsproject-list"),
+            {"contactpersoon": self.contact_data},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("naam", response.data)
+        self.assertEqual(ContactPersoon.objects.count(), 1)
+
+    def test_missing_parent_returns_404_without_creating_contact(self):
+        missing_pk = max(self.project.pk, self.other_project.pk) + 1
+        url = reverse("saneringsproject-uitvoeringsprojecten", args=[missing_pk])
+        response = self.client.post(
+            url, {"contactpersoon": self.contact_data}, format="json"
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        self.assertEqual(ContactPersoon.objects.count(), 1)
+        for basename in ("saneringsproject", "uitvoeringsproject"):
+            response = self.client.get(
+                reverse(f"{basename}-adressen", args=[missing_pk])
+            )
+            self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_project_creation_rolls_back_contact_on_failure(self):
+        for model, url in (
+            (SaneringsProject, reverse("saneringsproject-list")),
+            (
+                UitvoeringsProject,
+                reverse(
+                    "saneringsproject-uitvoeringsprojecten", args=[self.project.pk]
+                ),
+            ),
+        ):
+            with self.subTest(model=model.__name__):
+                with patch.object(
+                    model.objects, "create", side_effect=IntegrityError("Failed")
+                ):
+                    with self.assertRaises(IntegrityError):
+                        self.client.post(
+                            url,
+                            {"naam": "New", "contactpersoon": self.contact_data},
+                            format="json",
+                        )
+                self.assertEqual(ContactPersoon.objects.count(), 1)
+
+    def test_schema_describes_paginated_nested_lists_and_creation(self):
+        schema = SchemaGenerator().get_schema(request=None, public=True)
+        paths = schema["paths"]
+        for path, component in (
+            (
+                "/api/v1/saneringsprojecten/{id}/adressen/",
+                "PaginatedSaneringsAdresList",
+            ),
+            (
+                "/api/v1/uitvoeringsprojecten/{id}/adressen/",
+                "PaginatedUitvoeringsAdresList",
+            ),
+            (
+                "/api/v1/saneringsprojecten/{id}/uitvoeringsprojecten/",
+                "PaginatedUitvoeringsProjectList",
+            ),
+        ):
+            with self.subTest(path=path):
+                response_schema = paths[path]["get"]["responses"]["200"]["content"][
+                    "application/json"
+                ]["schema"]
+                self.assertEqual(
+                    response_schema["$ref"], f"#/components/schemas/{component}"
+                )
+        create_schema = paths[
+            "/api/v1/saneringsprojecten/{id}/uitvoeringsprojecten/"
+        ]["post"]["responses"]["201"]["content"]["application/json"]["schema"]
+        self.assertEqual(
+            create_schema["$ref"], "#/components/schemas/UitvoeringsProject"
+        )
