@@ -44,7 +44,7 @@ reset:
 refresh: reset build push deploy
 
 dev:
-	nohup kubycat kubycat-config.yaml > /dev/null 2>&1&
+	$(dc) -f docker-compose.local.yml up
 
 .env: .env.template                  ## Create .env file from the template
 	@if [ -f ".env" ]; then \
