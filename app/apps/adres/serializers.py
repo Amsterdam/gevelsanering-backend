@@ -9,7 +9,6 @@ class AddressSerializer(serializers.ModelSerializer):
             "bag_id",
             "city",
             "full_address",
-            "housing_corporation",
             "id",
             "lat",
             "lng",
