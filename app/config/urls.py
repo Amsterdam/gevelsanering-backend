@@ -15,6 +15,7 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from rest_framework.routers import DefaultRouter
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
 from django.contrib import admin
 from django.http import HttpResponse
@@ -22,7 +23,7 @@ from django.urls import include, path
 
 from apps.adres.views import AddressViewSet
 from apps.project.views import SaneringsProjectViewSet, UitvoeringsProjectViewSet
-
+from config import settings
 
 router = DefaultRouter()
 router.register("addresses", AddressViewSet, basename="addresses")
@@ -39,3 +40,14 @@ urlpatterns = [
     # API Routing
     path("api/v1/", include(router.urls)),
 ]
+
+if not settings.ENVIRONMENT == "production":
+    urlpatterns += [
+        # Swagger/OpenAPI documentation
+        path("api/v1/schema/", SpectacularAPIView.as_view(), name="schema"),
+        path(
+            "api/v1/swagger/",
+            SpectacularSwaggerView.as_view(url_name="schema"),
+            name="swagger-ui",
+        ),
+    ]
