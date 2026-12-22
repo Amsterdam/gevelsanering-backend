@@ -50,17 +50,38 @@ class ProjectContactSerializer(serializers.ModelSerializer):
 
 
 class SaneringsProjectSerializer(ProjectContactSerializer):
+    num_adressen = serializers.SerializerMethodField()
+
     class Meta:
         model = SaneringsProject
-        fields = ("id", "naam", "contactpersoon", "contactpersoon_id")
+        fields = ("id", "naam", "num_adressen", "contactpersoon", "contactpersoon_id")
         read_only_fields = ("id",)
+
+    def get_num_adressen(self, obj) -> int:
+        if hasattr(obj, "num_adressen"):
+            return obj.num_adressen
+        return obj.saneringsadres_set.count()
 
 
 class UitvoeringsProjectSerializer(ProjectContactSerializer):
+    num_adressen = serializers.SerializerMethodField()
+
     class Meta:
         model = UitvoeringsProject
-        fields = ("id", "saneringsproject", "contactpersoon", "contactpersoon_id")
+        fields = (
+            "id",
+            "naam",
+            "num_adressen",
+            "saneringsproject",
+            "contactpersoon",
+            "contactpersoon_id",
+        )
         read_only_fields = ("id", "saneringsproject")
+
+    def get_num_adressen(self, obj) -> int:
+        if hasattr(obj, "num_adressen"):
+            return obj.num_adressen
+        return obj.uitvoeringsadres_set.count()
 
 
 class ProjectAddressSerializer(AddressTinySerializer):

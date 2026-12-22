@@ -1,4 +1,4 @@
-from django.db.models import Q
+from django.db.models import Count, Q
 from drf_spectacular.types import OpenApiTypes
 from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, status, viewsets
@@ -15,7 +15,11 @@ from apps.project.serializers import (
 
 
 class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
-    queryset = SaneringsProject.objects.select_related("contactpersoon").order_by("id")
+    queryset = (
+        SaneringsProject.objects.select_related("contactpersoon")
+        .annotate(num_adressen=Count("saneringsadres"))
+        .order_by("id")
+    )
     serializer_class = SaneringsProjectSerializer
 
     @extend_schema(
@@ -95,9 +99,11 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
             serializer.save(saneringsproject=project)
             return Response(serializer.data, status=status.HTTP_201_CREATED)
 
-        queryset = project.uitvoeringsproject_set.select_related(
-            "contactpersoon"
-        ).order_by("id")
+        queryset = (
+            project.uitvoeringsproject_set.select_related("contactpersoon")
+            .annotate(num_adressen=Count("uitvoeringsadres"))
+            .order_by("id")
+        )
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(self.get_serializer(page, many=True).data)
@@ -105,7 +111,11 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
 
 
 class UitvoeringsProjectViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = UitvoeringsProject.objects.select_related("contactpersoon").order_by("id")
+    queryset = (
+        UitvoeringsProject.objects.select_related("contactpersoon")
+        .annotate(num_adressen=Count("uitvoeringsadres"))
+        .order_by("id")
+    )
     serializer_class = UitvoeringsProjectSerializer
 
     @extend_schema(responses=UitvoeringsAdresSerializer(many=True))

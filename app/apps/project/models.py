@@ -20,6 +20,7 @@ class SaneringsProject(models.Model):
 
 
 class UitvoeringsProject(models.Model):
+    naam = models.CharField(max_length=255)
     saneringsproject = models.ForeignKey(SaneringsProject, on_delete=models.PROTECT)
     contactpersoon = models.ForeignKey(ContactPersoon, on_delete=models.PROTECT)
 

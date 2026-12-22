@@ -33,10 +33,14 @@ class ProjectAPITests(APITestCase):
             naam="Project B", contactpersoon=cls.contact
         )
         cls.execution = UitvoeringsProject.objects.create(
-            saneringsproject=cls.project, contactpersoon=cls.contact
+            naam="Execution A",
+            saneringsproject=cls.project,
+            contactpersoon=cls.contact,
         )
         cls.other_execution = UitvoeringsProject.objects.create(
-            saneringsproject=cls.other_project, contactpersoon=cls.contact
+            naam="Execution B",
+            saneringsproject=cls.other_project,
+            contactpersoon=cls.contact,
         )
         cls.address = Address.objects.create(
             bag_id="0000000000000001",
@@ -79,11 +83,17 @@ class ProjectAPITests(APITestCase):
                     response.data["results"][0]["contactpersoon"]["email"],
                     self.contact.email,
                 )
+                self.assertEqual(response.data["results"][0]["num_adressen"], 1)
+                if basename == "uitvoeringsproject":
+                    self.assertEqual(response.data["results"][0]["naam"], project.naam)
                 response = self.client.get(
                     reverse(f"{basename}-detail", args=[project.pk])
                 )
                 self.assertEqual(response.status_code, status.HTTP_200_OK)
                 self.assertEqual(response.data["id"], project.pk)
+                self.assertEqual(response.data["num_adressen"], 1)
+                if basename == "uitvoeringsproject":
+                    self.assertEqual(response.data["naam"], project.naam)
 
     def test_saneringsproject_list_can_filter_by_partial_name(self):
         response = self.client.get(
@@ -111,6 +121,7 @@ class ProjectAPITests(APITestCase):
         response = self.client.post(
             reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
             {
+                "naam": "Execution from API",
                 "contactpersoon": self.contact_data,
                 "saneringsproject": self.other_project.pk,
             },
@@ -118,6 +129,9 @@ class ProjectAPITests(APITestCase):
         )
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         execution = UitvoeringsProject.objects.get(pk=response.data["id"])
+        self.assertEqual(execution.naam, "Execution from API")
+        self.assertEqual(response.data["naam"], "Execution from API")
+        self.assertEqual(response.data["num_adressen"], 0)
         self.assertEqual(execution.saneringsproject_id, self.project.pk)
         self.assertNotEqual(execution.contactpersoon_id, self.contact.pk)
         self.assertFalse(execution.uitvoeringsadres_set.exists())
@@ -185,6 +199,7 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["id"], self.execution.pk)
+        self.assertEqual(response.data["results"][0]["num_adressen"], 1)
 
     def test_address_lists_are_scoped_and_include_address_and_status(self):
         for basename, project, link in (
@@ -342,3 +357,15 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(
             create_schema["$ref"], "#/components/schemas/UitvoeringsProject"
         )
+        self.assertIn(
+            "naam",
+            schema["components"]["schemas"]["UitvoeringsProject"]["properties"],
+        )
+        for component in ("SaneringsProject", "UitvoeringsProject"):
+            with self.subTest(component=component):
+                self.assertEqual(
+                    schema["components"]["schemas"][component]["properties"][
+                        "num_adressen"
+                    ]["type"],
+                    "integer",
+                )
