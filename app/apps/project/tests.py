@@ -85,6 +85,15 @@ class ProjectAPITests(APITestCase):
                 self.assertEqual(response.status_code, status.HTTP_200_OK)
                 self.assertEqual(response.data["id"], project.pk)
 
+    def test_saneringsproject_list_can_filter_by_partial_name(self):
+        response = self.client.get(
+            reverse("saneringsproject-list"), {"naam": "project a"}
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["count"], 1)
+        self.assertEqual(response.data["results"][0]["id"], self.project.pk)
+
     def test_create_saneringsproject_with_new_contact(self):
         response = self.client.post(
             reverse("saneringsproject-list"),
@@ -200,6 +209,36 @@ class ProjectAPITests(APITestCase):
                     result["adres"]["full_address"], self.address.full_address
                 )
                 self.assertEqual(result["adres"]["bag_id"], self.address.bag_id)
+
+    def test_sanerings_address_list_searches_street_or_postal_code_and_filters_status(
+        self,
+    ):
+        other_address = Address.objects.create(
+            bag_id="0000000000000003",
+            nummeraanduiding_id="0000000000000004",
+            street_name="Andere straat",
+            number=2,
+            postal_code="2000BB",
+            city="Amsterdam",
+        )
+        SaneringsAdres.objects.create(
+            sanerings_project=self.project, adres=other_address, status="Afgerond"
+        )
+        url = reverse("saneringsproject-adressen", args=[self.project.pk])
+
+        for filters in (
+            {"zoek": "test"},
+            {"zoek": "1000"},
+            {"status": "Nieuw"},
+            {"zoek": "1000", "status": "Nieuw"},
+        ):
+            with self.subTest(filters=filters):
+                response = self.client.get(url, filters)
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(response.data["count"], 1)
+                self.assertEqual(
+                    response.data["results"][0]["id"], self.project_address.pk
+                )
 
     def test_empty_address_list(self):
         self.execution.uitvoeringsadres_set.all().delete()

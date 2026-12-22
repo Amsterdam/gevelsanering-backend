@@ -1,4 +1,6 @@
-from drf_spectacular.utils import extend_schema
+from django.db.models import Q
+from drf_spectacular.types import OpenApiTypes
+from drf_spectacular.utils import OpenApiParameter, extend_schema
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -16,11 +18,59 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
     queryset = SaneringsProject.objects.select_related("contactpersoon").order_by("id")
     serializer_class = SaneringsProjectSerializer
 
-    @extend_schema(responses=SaneringsAdresSerializer(many=True))
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="naam",
+                type=OpenApiTypes.STR,
+                location=OpenApiParameter.QUERY,
+                required=False,
+                description="Filter by a case-insensitive partial match on the project name.",
+            )
+        ]
+    )
+    def list(self, request, *args, **kwargs):
+        return super().list(request, *args, **kwargs)
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        naam = self.request.query_params.get("naam")
+        if naam:
+            queryset = queryset.filter(naam__icontains=naam)
+        return queryset
+
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="zoek",
+                type=OpenApiTypes.STR,
+                location=OpenApiParameter.QUERY,
+                required=False,
+                description="Search street name or postal code using a case-insensitive partial match.",
+            ),
+            OpenApiParameter(
+                name="status",
+                type=OpenApiTypes.STR,
+                location=OpenApiParameter.QUERY,
+                required=False,
+                description="Filter by an exact status match.",
+            ),
+        ],
+        responses=SaneringsAdresSerializer(many=True),
+    )
     @action(detail=True, serializer_class=SaneringsAdresSerializer)
     def adressen(self, request, pk=None):
         project = self.get_object()
         queryset = project.saneringsadres_set.select_related("adres").order_by("id")
+        zoek = request.query_params.get("zoek")
+        if zoek:
+            queryset = queryset.filter(
+                Q(adres__street_name__icontains=zoek)
+                | Q(adres__postal_code__icontains=zoek)
+            )
+        status_filter = request.query_params.get("status")
+        if status_filter:
+            queryset = queryset.filter(status=status_filter)
         page = self.paginate_queryset(queryset)
         if page is not None:
             return self.get_paginated_response(self.get_serializer(page, many=True).data)
