@@ -1,6 +1,7 @@
 from django.db import transaction
 from rest_framework import serializers
 
+from apps.adres.models import Address
 from apps.adres.serializers import AddressTinySerializer
 from apps.project.models import (
     ContactPersoon,
@@ -119,3 +120,31 @@ class UitvoeringsAdresSerializer(serializers.ModelSerializer):
         model = UitvoeringsAdres
         fields = ("id", "uitvoerings_project", "sanerings_adres", "status")
         read_only_fields = fields
+
+
+class AddSaneringsAdresSerializer(serializers.ModelSerializer):
+    adres_id = serializers.PrimaryKeyRelatedField(
+        queryset=Address.objects.all(), source="adres"
+    )
+
+    class Meta:
+        model = SaneringsAdres
+        fields = ("adres_id", "status")
+
+
+class AddUitvoeringsAdresSerializer(serializers.ModelSerializer):
+    sanerings_adres_id = serializers.PrimaryKeyRelatedField(
+        queryset=SaneringsAdres.objects.all(), source="sanerings_adres"
+    )
+
+    class Meta:
+        model = UitvoeringsAdres
+        fields = ("sanerings_adres_id", "status")
+
+    def validate_sanerings_adres_id(self, value):
+        project = self.context["uitvoeringsproject"]
+        if value.sanerings_project_id != project.saneringsproject_id:
+            raise serializers.ValidationError(
+                "The address must belong to the parent saneringsproject."
+            )
+        return value

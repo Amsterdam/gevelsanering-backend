@@ -262,6 +262,117 @@ class ProjectAPITests(APITestCase):
                 )
                 self.assertEqual(result["adres"]["bag_id"], self.address.bag_id)
 
+    def test_add_existing_address_to_each_project_type(self):
+        project = SaneringsProject.objects.create(
+            naam="New project", contactpersoon=self.contact
+        )
+        execution = UitvoeringsProject.objects.create(
+            naam="New execution",
+            saneringsproject=self.project,
+            contactpersoon=self.contact,
+        )
+        for basename, parent, model, field, related, parent_field in (
+            (
+                "saneringsproject",
+                project,
+                SaneringsAdres,
+                "adres_id",
+                self.address,
+                "sanerings_project",
+            ),
+            (
+                "uitvoeringsproject",
+                execution,
+                UitvoeringsAdres,
+                "sanerings_adres_id",
+                self.project_address,
+                "uitvoerings_project",
+            ),
+        ):
+            with self.subTest(basename=basename):
+                url = reverse(f"{basename}-adressen", args=[parent.pk])
+                response = self.client.post(
+                    url,
+                    {
+                        field: related.pk,
+                        "status": "Nieuw",
+                        parent_field: self.other_project.pk,
+                    },
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+                link = model.objects.get(pk=response.data["id"])
+                self.assertEqual(getattr(link, f"{parent_field}_id"), parent.pk)
+                self.assertEqual(getattr(link, field), related.pk)
+                self.assertEqual(link.status, "Nieuw")
+                self.assertEqual(response.data["status"], "Nieuw")
+                self.assertNotIn(field, response.data)
+                address = response.data
+                if basename == "uitvoeringsproject":
+                    address = address["sanerings_adres"]
+                self.assertEqual(address["adres"]["id"], self.address.pk)
+                listed = self.client.get(url)
+                self.assertEqual(listed.data["results"], [response.data])
+                detail = self.client.get(
+                    reverse(f"{basename}-detail", args=[parent.pk])
+                )
+                self.assertEqual(detail.data["num_adressen"], 1)
+
+    def test_add_address_rejects_invalid_input_without_creating_links(self):
+        for basename, parent, model, field, related in (
+            (
+                "saneringsproject",
+                self.project,
+                SaneringsAdres,
+                "adres_id",
+                self.address,
+            ),
+            (
+                "uitvoeringsproject",
+                self.execution,
+                UitvoeringsAdres,
+                "sanerings_adres_id",
+                self.project_address,
+            ),
+        ):
+            count = model.objects.count()
+            for data, error_field in (
+                ({"status": "Nieuw"}, field),
+                ({field: None, "status": "Nieuw"}, field),
+                ({field: "invalid", "status": "Nieuw"}, field),
+                ({field: 999999, "status": "Nieuw"}, field),
+                ({field: related.pk}, "status"),
+                ({field: related.pk, "status": ""}, "status"),
+            ):
+                with self.subTest(basename=basename, data=data):
+                    response = self.client.post(
+                        reverse(f"{basename}-adressen", args=[parent.pk]),
+                        data,
+                        format="json",
+                    )
+                    self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                    self.assertIn(error_field, response.data)
+                    self.assertEqual(model.objects.count(), count)
+            response = self.client.post(
+                reverse(f"{basename}-adressen", args=[999999]),
+                {field: related.pk, "status": "Nieuw"},
+                format="json",
+            )
+            self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+            self.assertEqual(model.objects.count(), count)
+
+    def test_execution_address_must_belong_to_parent_saneringsproject(self):
+        other_address = self.other_project.saneringsadres_set.get()
+        count = UitvoeringsAdres.objects.count()
+        response = self.client.post(
+            reverse("uitvoeringsproject-adressen", args=[self.execution.pk]),
+            {"sanerings_adres_id": other_address.pk, "status": "Nieuw"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("sanerings_adres_id", response.data)
+        self.assertEqual(UitvoeringsAdres.objects.count(), count)
+
     def test_sanerings_address_list_searches_street_or_postal_code_and_filters_status(
         self,
     ):
@@ -388,6 +499,21 @@ class ProjectAPITests(APITestCase):
                 self.assertEqual(
                     response_schema["$ref"], f"#/components/schemas/{component}"
                 )
+        for basename, request_component, response_component in (
+            ("saneringsprojecten", "AddSaneringsAdres", "SaneringsAdres"),
+            ("uitvoeringsprojecten", "AddUitvoeringsAdres", "UitvoeringsAdres"),
+        ):
+            operation = paths[f"/api/v1/{basename}/{{id}}/adressen/"]["post"]
+            self.assertEqual(
+                operation["requestBody"]["content"]["application/json"]["schema"]["$ref"],
+                f"#/components/schemas/{request_component}",
+            )
+            self.assertEqual(
+                operation["responses"]["201"]["content"]["application/json"]["schema"][
+                    "$ref"
+                ],
+                f"#/components/schemas/{response_component}",
+            )
         create_schema = paths[
             "/api/v1/saneringsprojecten/{id}/uitvoeringsprojecten/"
         ]["post"]["responses"]["201"]["content"]["application/json"]["schema"]

@@ -7,6 +7,8 @@ from rest_framework.response import Response
 
 from apps.project.models import SaneringsProject, UitvoeringsProject
 from apps.project.serializers import (
+    AddSaneringsAdresSerializer,
+    AddUitvoeringsAdresSerializer,
     SaneringsAdresSerializer,
     SaneringsProjectSerializer,
     UitvoeringsAdresSerializer,
@@ -47,6 +49,7 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
         return queryset
 
     @extend_schema(
+        methods=["GET"],
         parameters=[
             OpenApiParameter(
                 name="zoek",
@@ -65,9 +68,26 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
         ],
         responses=SaneringsAdresSerializer(many=True),
     )
-    @action(detail=True, serializer_class=SaneringsAdresSerializer)
+    @extend_schema(
+        methods=["POST"],
+        request=AddSaneringsAdresSerializer,
+        responses={201: SaneringsAdresSerializer},
+    )
+    @action(
+        detail=True, methods=["get", "post"], serializer_class=SaneringsAdresSerializer
+    )
     def adressen(self, request, pk=None):
         project = self.get_object()
+        if request.method == "POST":
+            serializer = AddSaneringsAdresSerializer(
+                data=request.data, context=self.get_serializer_context()
+            )
+            serializer.is_valid(raise_exception=True)
+            instance = serializer.save(sanerings_project=project)
+            return Response(
+                self.get_serializer(instance).data, status=status.HTTP_201_CREATED
+            )
+
         queryset = project.saneringsadres_set.select_related("adres").order_by("id")
         zoek = request.query_params.get("zoek")
         if zoek:
@@ -121,10 +141,28 @@ class UitvoeringsProjectViewSet(viewsets.ReadOnlyModelViewSet):
     )
     serializer_class = UitvoeringsProjectSerializer
 
-    @extend_schema(responses=UitvoeringsAdresSerializer(many=True))
-    @action(detail=True, serializer_class=UitvoeringsAdresSerializer)
+    @extend_schema(methods=["GET"], responses=UitvoeringsAdresSerializer(many=True))
+    @extend_schema(
+        methods=["POST"],
+        request=AddUitvoeringsAdresSerializer,
+        responses={201: UitvoeringsAdresSerializer},
+    )
+    @action(
+        detail=True, methods=["get", "post"], serializer_class=UitvoeringsAdresSerializer
+    )
     def adressen(self, request, pk=None):
         project = self.get_object()
+        if request.method == "POST":
+            serializer = AddUitvoeringsAdresSerializer(
+                data=request.data,
+                context={**self.get_serializer_context(), "uitvoeringsproject": project},
+            )
+            serializer.is_valid(raise_exception=True)
+            instance = serializer.save(uitvoerings_project=project)
+            return Response(
+                self.get_serializer(instance).data, status=status.HTTP_201_CREATED
+            )
+
         queryset = project.uitvoeringsadres_set.select_related(
             "sanerings_adres__adres"
         ).order_by("id")
