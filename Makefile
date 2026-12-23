@@ -1,6 +1,11 @@
 .PHONY: manifests deploy
 
+UID:=$(shell id --user)
+GID:=$(shell id --group)
+
 dc = docker compose
+run = $(dc) run --rm -u ${UID}:${GID}
+manage = $(run) gevelsanering-backend python manage.py
 
 ENVIRONMENT ?= local
 HELM_ARGS = manifests/chart \
@@ -18,7 +23,11 @@ build: .env
 test: .env
 	echo "No tests available"
 
-migrate:
+migrations:                         ## Make migrations
+	$(manage) makemigrations $(ARGS)
+
+migrate:                            ## Migrate
+	$(manage) migrate
 
 push:
 	$(dc) push
@@ -43,8 +52,11 @@ reset:
 
 refresh: reset build push deploy
 
-dev:
+dev:                                ## Run the development app
 	$(dc) -f docker-compose.local.yml up
+
+bash:                               ## Run the container and start bash
+	$(run) dev bash
 
 .env: .env.template                  ## Create .env file from the template
 	@if [ -f ".env" ]; then \
@@ -53,3 +65,6 @@ dev:
 		echo "Copying .env.template >>> .env"; \
 		cp --backup --suffix=".backup" ".env.template" ".env"; \
 	fi
+
+dummy:                           ## Load $fixtures
+	$(manage) loaddata dummy
