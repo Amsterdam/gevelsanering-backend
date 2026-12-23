@@ -8,6 +8,7 @@ from rest_framework.test import APITestCase
 
 from apps.adres.models import Address
 from apps.project.models import (
+    Aannemer,
     ContactPersoon,
     SaneringsAdres,
     SaneringsProject,
@@ -27,6 +28,7 @@ class ProjectAPITests(APITestCase):
             "rol": "Projectleider",
         }
         cls.contact = ContactPersoon.objects.create(**cls.contact_data)
+        cls.aannemer = Aannemer.objects.create(**cls.contact_data)
         cls.project = SaneringsProject.objects.create(
             naam="Project A", contactpersoon=cls.contact
         )
@@ -37,11 +39,13 @@ class ProjectAPITests(APITestCase):
             naam="Execution A",
             saneringsproject=cls.project,
             contactpersoon=cls.contact,
+            aannemer=cls.aannemer,
         )
         cls.other_execution = UitvoeringsProject.objects.create(
             naam="Execution B",
             saneringsproject=cls.other_project,
             contactpersoon=cls.contact,
+            aannemer=cls.aannemer,
         )
         cls.address = Address.objects.create(
             bag_id="0000000000000001",
@@ -393,6 +397,102 @@ class ProjectAPITests(APITestCase):
         self.assertIn("sanerings_adres_id", response.data)
         self.assertEqual(UitvoeringsAdres.objects.count(), count)
 
+    def test_remove_execution_address_keeps_parent_address_and_other_links(self):
+        url = reverse(
+            "uitvoeringsproject-adres-detail",
+            args=[self.execution.pk, self.execution_address.pk],
+        )
+        response = self.client.delete(url)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(response.content, b"")
+        self.assertFalse(
+            UitvoeringsAdres.objects.filter(pk=self.execution_address.pk).exists()
+        )
+        self.assertTrue(
+            UitvoeringsAdres.objects.filter(
+                uitvoerings_project=self.other_execution
+            ).exists()
+        )
+        self.assertTrue(
+            SaneringsAdres.objects.filter(pk=self.project_address.pk).exists()
+        )
+        self.assertTrue(Address.objects.filter(pk=self.address.pk).exists())
+        detail = self.client.get(
+            reverse("uitvoeringsproject-detail", args=[self.execution.pk])
+        )
+        self.assertEqual(detail.data["num_adressen"], 0)
+        self.assertEqual(self.client.delete(url).status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_remove_unlinked_sanerings_address_keeps_address_and_other_projects(self):
+        self.project_address.uitvoeringsadres_set.all().delete()
+        url = reverse(
+            "saneringsproject-adres-detail",
+            args=[self.project.pk, self.project_address.pk],
+        )
+        response = self.client.delete(url)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertEqual(response.content, b"")
+        self.assertFalse(
+            SaneringsAdres.objects.filter(pk=self.project_address.pk).exists()
+        )
+        self.assertTrue(
+            SaneringsAdres.objects.filter(sanerings_project=self.other_project).exists()
+        )
+        self.assertTrue(Address.objects.filter(pk=self.address.pk).exists())
+        detail = self.client.get(
+            reverse("saneringsproject-detail", args=[self.project.pk])
+        )
+        self.assertEqual(detail.data["num_adressen"], 0)
+        self.assertEqual(self.client.delete(url).status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_remove_sanerings_address_with_execution_links_returns_conflict(self):
+        response = self.client.delete(
+            reverse(
+                "saneringsproject-adres-detail",
+                args=[self.project.pk, self.project_address.pk],
+            )
+        )
+        self.assertEqual(response.status_code, status.HTTP_409_CONFLICT)
+        self.assertIn("detail", response.data)
+        self.assertTrue(
+            SaneringsAdres.objects.filter(pk=self.project_address.pk).exists()
+        )
+        self.assertEqual(self.project_address.uitvoeringsadres_set.count(), 2)
+        self.assertTrue(Address.objects.filter(pk=self.address.pk).exists())
+
+    def test_remove_address_is_scoped_to_project_and_returns_404_for_missing_records(self):
+        for basename, parent, other_parent, link, model in (
+            (
+                "saneringsproject",
+                self.project,
+                self.other_project,
+                self.project_address,
+                SaneringsAdres,
+            ),
+            (
+                "uitvoeringsproject",
+                self.execution,
+                self.other_execution,
+                self.execution_address,
+                UitvoeringsAdres,
+            ),
+        ):
+            original_count = model.objects.count()
+            for project_id, link_id in (
+                (other_parent.pk, link.pk),
+                (parent.pk, 999999),
+                (999999, link.pk),
+            ):
+                with self.subTest(
+                    basename=basename, project_id=project_id, link_id=link_id
+                ):
+                    response = self.client.delete(
+                        reverse(f"{basename}-adres-detail", args=[project_id, link_id])
+                    )
+                    self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+                    self.assertEqual(model.objects.count(), original_count)
+                    self.assertTrue(model.objects.filter(pk=link.pk).exists())
+
     def test_sanerings_address_list_searches_street_or_postal_code_and_filters_status(
         self,
     ):
@@ -498,6 +598,19 @@ class ProjectAPITests(APITestCase):
     def test_schema_describes_paginated_nested_lists_and_creation(self):
         schema = SchemaGenerator().get_schema(request=None, public=True)
         paths = schema["paths"]
+        for basename in ("saneringsprojecten", "uitvoeringsprojecten"):
+            operation = paths[f"/api/v1/{basename}/{{id}}/adressen/{{adres_id}}/"][
+                "delete"
+            ]
+            self.assertIn("204", operation["responses"])
+            self.assertNotIn("content", operation["responses"]["204"])
+            self.assertNotIn("requestBody", operation)
+        self.assertIn(
+            "409",
+            paths["/api/v1/saneringsprojecten/{id}/adressen/{adres_id}/"]["delete"][
+                "responses"
+            ],
+        )
         for path, component in (
             (
                 "/api/v1/saneringsprojecten/{id}/adressen/",

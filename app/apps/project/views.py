@@ -1,6 +1,8 @@
+from django.db import transaction
 from django.db.models import Count, Q
+from django.shortcuts import get_object_or_404
 from drf_spectacular.types import OpenApiTypes
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, OpenApiResponse, extend_schema
 from rest_framework import mixins, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -104,6 +106,51 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
         return Response(self.get_serializer(queryset, many=True).data)
 
     @extend_schema(
+        description=(
+            "Remove a saneringsadres link using its id from the address list. "
+            "The address record is kept. Removal is blocked while uitvoeringsadres "
+            "links reference this saneringsadres."
+        ),
+        parameters=[
+            OpenApiParameter(
+                name="adres_id",
+                type=OpenApiTypes.INT,
+                location=OpenApiParameter.PATH,
+            )
+        ],
+        responses={
+            204: None,
+            409: OpenApiResponse(
+                description="The saneringsadres is still linked to uitvoeringsproject."
+            ),
+        },
+    )
+    @action(
+        detail=True,
+        methods=["delete"],
+        url_path=r"adressen/(?P<adres_id>\d+)",
+        url_name="adres-detail",
+    )
+    def remove_adres(self, request, pk=None, adres_id=None):
+        project = self.get_object()
+        with transaction.atomic():
+            adres = get_object_or_404(
+                project.saneringsadres_set.select_for_update(), pk=adres_id
+            )
+            if adres.uitvoeringsadres_set.exists():
+                return Response(
+                    {
+                        "detail": (
+                            "Remove the uitvoeringsproject address links before "
+                            "removing this saneringsadres."
+                        )
+                    },
+                    status=status.HTTP_409_CONFLICT,
+                )
+            adres.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @extend_schema(
         methods=["GET"], responses=UitvoeringsProjectSerializer(many=True)
     )
     @extend_schema(
@@ -170,3 +217,29 @@ class UitvoeringsProjectViewSet(viewsets.ReadOnlyModelViewSet):
         if page is not None:
             return self.get_paginated_response(self.get_serializer(page, many=True).data)
         return Response(self.get_serializer(queryset, many=True).data)
+
+    @extend_schema(
+        description=(
+            "Remove an uitvoeringsadres link using its id from the address list. "
+            "The saneringsadres and address records are kept."
+        ),
+        parameters=[
+            OpenApiParameter(
+                name="adres_id",
+                type=OpenApiTypes.INT,
+                location=OpenApiParameter.PATH,
+            )
+        ],
+        responses={204: None},
+    )
+    @action(
+        detail=True,
+        methods=["delete"],
+        url_path=r"adressen/(?P<adres_id>\d+)",
+        url_name="adres-detail",
+    )
+    def remove_adres(self, request, pk=None, adres_id=None):
+        project = self.get_object()
+        adres = get_object_or_404(project.uitvoeringsadres_set, pk=adres_id)
+        adres.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
