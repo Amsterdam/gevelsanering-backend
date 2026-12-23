@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="Definitions_dummy" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.0.0">
+  <bpmn:collaboration id="Collaboration_dummy">
+    <bpmn:participant id="Participant_dummy" name="Dummy gevelsanering" processRef="dummy" />
+  </bpmn:collaboration>
+  <bpmn:process id="dummy" name="Dummy" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_dummy">
+      <bpmn:lane id="lane_projectmedewerker" name="Projectmedewerker, Teamleider">
+        <bpmn:flowNodeRef>start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>task_intake</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>gateway_akkoord</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_afgewezen</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="lane_teamleider" name="Teamleider">
+        <bpmn:flowNodeRef>task_controle</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>end_afgerond</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="start" name="Start">
+      <bpmn:outgoing>flow_start</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="task_intake" name="Intake uitvoeren">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="intake_akkoord" label="Is de aanvraag (bouwjaar {{case.build_year}}) akkoord?" type="enum">
+            <camunda:value id="ja" name="Ja" />
+            <camunda:value id="nee" name="Nee" />
+          </camunda:formField>
+          <camunda:formField id="intake_toelichting" label="Toelichting" type="string">
+            <camunda:properties>
+              <camunda:property id="tooltip" value="Licht de keuze kort toe" />
+            </camunda:properties>
+            <camunda:validation>
+              <camunda:constraint name="optional" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="intake_datum" label="Datum intake" type="date" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_start</bpmn:incoming>
+      <bpmn:outgoing>flow_intake</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="gateway_akkoord" name="Akkoord?">
+      <bpmn:incoming>flow_intake</bpmn:incoming>
+      <bpmn:outgoing>flow_akkoord</bpmn:outgoing>
+      <bpmn:outgoing>flow_afgewezen</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="task_controle" name="Intake controleren">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="controle_goedgekeurd" label="Intake goedgekeurd" type="boolean" />
+          <camunda:formField id="controle_gebreken" label="Gevonden gebreken" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="multiple" />
+              <camunda:constraint name="optional" />
+            </camunda:validation>
+            <camunda:value id="scheuren" name="Scheuren" />
+            <camunda:value id="voegwerk" name="Voegwerk" />
+            <camunda:value id="kozijnen" name="Kozijnen" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>flow_akkoord</bpmn:incoming>
+      <bpmn:outgoing>flow_controle</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="end_afgewezen" name="Afgewezen">
+      <bpmn:incoming>flow_afgewezen</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="end_afgerond" name="Afgerond">
+      <bpmn:incoming>flow_controle</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="flow_start" sourceRef="start" targetRef="task_intake" />
+    <bpmn:sequenceFlow id="flow_intake" sourceRef="task_intake" targetRef="gateway_akkoord" />
+    <bpmn:sequenceFlow id="flow_akkoord" name="Ja" sourceRef="gateway_akkoord" targetRef="task_controle">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">intake_akkoord["value"] == "ja"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow_afgewezen" name="Nee" sourceRef="gateway_akkoord" targetRef="end_afgewezen">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">intake_akkoord["value"] == "nee"</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="flow_controle" sourceRef="task_controle" targetRef="end_afgerond" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_dummy">
+    <bpmndi:BPMNPlane id="BPMNPlane_dummy" bpmnElement="Collaboration_dummy">
+      <bpmndi:BPMNShape id="Participant_dummy_di" bpmnElement="Participant_dummy" isHorizontal="true">
+        <dc:Bounds x="120" y="60" width="600" height="300" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_projectmedewerker_di" bpmnElement="lane_projectmedewerker" isHorizontal="true">
+        <dc:Bounds x="150" y="60" width="570" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_teamleider_di" bpmnElement="lane_teamleider" isHorizontal="true">
+        <dc:Bounds x="150" y="210" width="570" height="150" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start">
+        <dc:Bounds x="192" y="117" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_intake_di" bpmnElement="task_intake">
+        <dc:Bounds x="270" y="95" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gateway_akkoord_di" bpmnElement="gateway_akkoord" isMarkerVisible="true">
+        <dc:Bounds x="420" y="110" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_afgewezen_di" bpmnElement="end_afgewezen">
+        <dc:Bounds x="532" y="117" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="task_controle_di" bpmnElement="task_controle">
+        <dc:Bounds x="395" y="240" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_afgerond_di" bpmnElement="end_afgerond">
+        <dc:Bounds x="562" y="262" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="flow_start_di" bpmnElement="flow_start">
+        <di:waypoint x="228" y="135" />
+        <di:waypoint x="270" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_intake_di" bpmnElement="flow_intake">
+        <di:waypoint x="370" y="135" />
+        <di:waypoint x="420" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_akkoord_di" bpmnElement="flow_akkoord">
+        <di:waypoint x="445" y="160" />
+        <di:waypoint x="445" y="240" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_afgewezen_di" bpmnElement="flow_afgewezen">
+        <di:waypoint x="470" y="135" />
+        <di:waypoint x="532" y="135" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="flow_controle_di" bpmnElement="flow_controle">
+        <di:waypoint x="495" y="280" />
+        <di:waypoint x="562" y="280" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

@@ -70,7 +70,8 @@ INSTALLED_APPS = [
     # "health_check.contrib.celery_ping",
     # Apps
     "apps.adres",
-    "apps.project"
+    "apps.project",
+    "apps.workflow",
 ]
 
 MIDDLEWARE = (
@@ -311,6 +312,11 @@ CONTENT_SECURITY_POLICY = {
         "style-src":        [CSP.SELF],
     }
 }
+
+
+# Workflow / BPMN
+BPMN_ROOT = BASE_DIR / "apps" / "workflow" / "bpmn_files"
+
 
 # BAG Atlas
 BAG_API_PDOK_BASE_URL = os.getenv(
