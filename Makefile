@@ -4,7 +4,7 @@ UID:=$(shell id --user)
 GID:=$(shell id --group)
 
 dc = docker compose
-run = $(dc) run --rm -u ${UID}:${GID}
+run = $(dc) -f docker-compose.local.yml run --rm -u ${UID}:${GID} --entrypoint=""
 manage = $(run) gevelsanering-backend python manage.py
 
 ENVIRONMENT ?= local
@@ -56,7 +56,7 @@ dev:                                ## Run the development app
 	$(dc) -f docker-compose.local.yml up
 
 bash:                               ## Run the container and start bash
-	$(run) dev bash
+	$(run) gevelsanering-backend bash
 
 .env: .env.template                  ## Create .env file from the template
 	@if [ -f ".env" ]; then \
