@@ -1,0 +1,2538 @@
+[
+  {
+    "fields": {
+      "naam": "Dummy contactpersoon 1",
+      "email": "dummy1@example.com",
+      "telefoon": "0200000001",
+      "rol": "Projectleider"
+    },
+    "pk": 1,
+    "model": "project.contactpersoon"
+  },
+  {
+    "fields": {
+      "naam": "Dummy contactpersoon 2",
+      "email": "dummy2@example.com",
+      "telefoon": "0200000002",
+      "rol": "Projectleider"
+    },
+    "pk": 2,
+    "model": "project.contactpersoon"
+  },
+  {
+    "fields": {
+      "naam": "Dummy project 1",
+      "contactpersoon": 1
+    },
+    "pk": 1,
+    "model": "project.saneringsproject"
+  },
+  {
+    "fields": {
+      "naam": "Dummy project 2",
+      "contactpersoon": 2
+    },
+    "pk": 2,
+    "model": "project.saneringsproject"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 1,
+      "lng": 4.95379616,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012162891",
+      "suffix_letter": "A",
+      "bag_id": "0363010012160783",
+      "lat": 52.36764853
+    },
+    "pk": 1,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 1
+    },
+    "pk": 1,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 1,
+      "lng": 4.95386911,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012162892",
+      "suffix_letter": "B",
+      "bag_id": "0363010012160784",
+      "lat": 52.36765252
+    },
+    "pk": 2,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 2
+    },
+    "pk": 2,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 1,
+      "lng": 4.95408625,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143345",
+      "suffix_letter": null,
+      "bag_id": "0363010012141378",
+      "lat": 52.36769213
+    },
+    "pk": 3,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 3
+    },
+    "pk": 3,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 3,
+      "lng": 4.95507526,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143346",
+      "suffix_letter": null,
+      "bag_id": "0363010012141379",
+      "lat": 52.36789503
+    },
+    "pk": 4,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 4
+    },
+    "pk": 4,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 5,
+      "lng": 4.95515418,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143347",
+      "suffix_letter": null,
+      "bag_id": "0363010012141380",
+      "lat": 52.36794016
+    },
+    "pk": 5,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 5
+    },
+    "pk": 5,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 7,
+      "lng": 4.95554585,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143382",
+      "suffix_letter": null,
+      "bag_id": "0363010012141415",
+      "lat": 52.36833167
+    },
+    "pk": 6,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 6
+    },
+    "pk": 6,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 9,
+      "lng": 4.95552899,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143348",
+      "suffix_letter": null,
+      "bag_id": "0363010012141381",
+      "lat": 52.36852696
+    },
+    "pk": 7,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 7
+    },
+    "pk": 7,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 11,
+      "lng": 4.95552429,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012143349",
+      "suffix_letter": null,
+      "bag_id": "0363010012141382",
+      "lat": 52.36859047
+    },
+    "pk": 8,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 8
+    },
+    "pk": 8,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amsterdam Rijnkanaalkade",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 55,
+      "lng": 4.95526634,
+      "postal_code": "1019VA",
+      "nummeraanduiding_id": "0363200012148059",
+      "suffix_letter": null,
+      "bag_id": "0363010012146071",
+      "lat": 52.36970407
+    },
+    "pk": 9,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 9
+    },
+    "pk": 9,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Planciusstraat",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 1,
+      "lng": 4.88574144,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000237045",
+      "suffix_letter": "D",
+      "bag_id": "0363010000777009",
+      "lat": 52.38778321
+    },
+    "pk": 10,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 10
+    },
+    "pk": 10,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Egelantiersstraat",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 97,
+      "lng": 4.88120047,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000091819",
+      "suffix_letter": "A",
+      "bag_id": "0363010000965024",
+      "lat": 52.37636749
+    },
+    "pk": 11,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 11
+    },
+    "pk": 11,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Lijnbaansgracht",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 302,
+      "lng": 4.88843585,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000416229",
+      "suffix_letter": "A",
+      "bag_id": "0363010000947065",
+      "lat": 52.36111008
+    },
+    "pk": 12,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 12
+    },
+    "pk": 12,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Amstel",
+      "city": "Amsterdam",
+      "suffix": "O",
+      "number": 312,
+      "lng": 4.90237571,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000386274",
+      "suffix_letter": "A",
+      "bag_id": "0363010000567095",
+      "lat": 52.36172523
+    },
+    "pk": 13,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 13
+    },
+    "pk": 13,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Grasweg",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 1,
+      "lng": 4.90539339,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013031646",
+      "suffix_letter": "A",
+      "bag_id": "0363010012571603",
+      "lat": 52.38865435
+    },
+    "pk": 14,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 14
+    },
+    "pk": 14,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Grasweg",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 1,
+      "lng": 4.90535682,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013031645",
+      "suffix_letter": "A",
+      "bag_id": "0363010012571602",
+      "lat": 52.38864751
+    },
+    "pk": 15,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 15
+    },
+    "pk": 15,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Rijswijkstraat",
+      "city": "Amsterdam",
+      "suffix": "10",
+      "number": 4,
+      "lng": 4.84297809,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012121160",
+      "suffix_letter": "A",
+      "bag_id": "0363010012119374",
+      "lat": 52.35026955
+    },
+    "pk": 16,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 16
+    },
+    "pk": 16,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hiraistraat",
+      "city": "Amsterdam",
+      "suffix": "132",
+      "number": 9,
+      "lng": 4.94624938,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012163104",
+      "suffix_letter": "B",
+      "bag_id": "0363010012160996",
+      "lat": 52.30745522
+    },
+    "pk": 17,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 17
+    },
+    "pk": 17,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hiraistraat",
+      "city": "Amsterdam",
+      "suffix": "133",
+      "number": 9,
+      "lng": 4.94629426,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012163103",
+      "suffix_letter": "B",
+      "bag_id": "0363010012160995",
+      "lat": 52.30747711
+    },
+    "pk": 18,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 18
+    },
+    "pk": 18,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Schipluidenlaan",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 12,
+      "lng": 4.83710638,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012115949",
+      "suffix_letter": "C",
+      "bag_id": "0363010012114195",
+      "lat": 52.35724945
+    },
+    "pk": 19,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 19
+    },
+    "pk": 19,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 13,
+      "lng": 4.8393057,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061237",
+      "suffix_letter": "A",
+      "bag_id": "0363010012601019",
+      "lat": 52.34648215
+    },
+    "pk": 20,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 20
+    },
+    "pk": 20,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 13,
+      "lng": 4.83929559,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061238",
+      "suffix_letter": "A",
+      "bag_id": "0363010012601020",
+      "lat": 52.34651864
+    },
+    "pk": 21,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 21
+    },
+    "pk": 21,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 13,
+      "lng": 4.8393014,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061239",
+      "suffix_letter": "A",
+      "bag_id": "0363010012601021",
+      "lat": 52.34654607
+    },
+    "pk": 22,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 22
+    },
+    "pk": 22,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 13,
+      "lng": 4.83928955,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061240",
+      "suffix_letter": "A",
+      "bag_id": "0363010012601022",
+      "lat": 52.34658202
+    },
+    "pk": 23,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 23
+    },
+    "pk": 23,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "5",
+      "number": 13,
+      "lng": 4.8393166,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061326",
+      "suffix_letter": "A",
+      "bag_id": "0363010012601108",
+      "lat": 52.34667639
+    },
+    "pk": 24,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 24
+    },
+    "pk": 24,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Vlaardingenlaan",
+      "city": "Amsterdam",
+      "suffix": "94",
+      "number": 13,
+      "lng": 4.83839494,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013061327",
+      "suffix_letter": "B",
+      "bag_id": "0363010012601109",
+      "lat": 52.34654885
+    },
+    "pk": 25,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 25
+    },
+    "pk": 25,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Asterweg",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 20,
+      "lng": 4.90432602,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012099872",
+      "suffix_letter": "C",
+      "bag_id": "0363010012098391",
+      "lat": 52.39091495
+    },
+    "pk": 26,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 26
+    },
+    "pk": 26,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Klaprozenweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 35,
+      "lng": 4.90705559,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012157688",
+      "suffix_letter": "A",
+      "bag_id": "0363010012155601",
+      "lat": 52.39781796
+    },
+    "pk": 27,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 27
+    },
+    "pk": 27,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Klaprozenweg",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 35,
+      "lng": 4.90718469,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012157689",
+      "suffix_letter": "A",
+      "bag_id": "0363010012155602",
+      "lat": 52.39794797
+    },
+    "pk": 28,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 28
+    },
+    "pk": 28,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Klaprozenweg",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 35,
+      "lng": 4.90734223,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012157690",
+      "suffix_letter": "A",
+      "bag_id": "0363010012155603",
+      "lat": 52.39812777
+    },
+    "pk": 29,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 29
+    },
+    "pk": 29,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Klaprozenweg",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 35,
+      "lng": 4.90736788,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012157691",
+      "suffix_letter": "A",
+      "bag_id": "0363010012155604",
+      "lat": 52.39817045
+    },
+    "pk": 30,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 30
+    },
+    "pk": 30,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bilderdijkkade",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 58,
+      "lng": 4.8700508,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012081790",
+      "suffix_letter": "B",
+      "bag_id": "0363010012080642",
+      "lat": 52.3672279
+    },
+    "pk": 31,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 31
+    },
+    "pk": 31,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Distelweg",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 74,
+      "lng": 4.90455981,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012151027",
+      "suffix_letter": "G",
+      "bag_id": "0363010012149030",
+      "lat": 52.3931926
+    },
+    "pk": 32,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 32
+    },
+    "pk": 32,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strekkerweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 75,
+      "lng": 4.89513498,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012129490",
+      "suffix_letter": "A",
+      "bag_id": "0363010012127590",
+      "lat": 52.40434334
+    },
+    "pk": 33,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 33
+    },
+    "pk": 33,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Weteringschans",
+      "city": "Amsterdam",
+      "suffix": "5",
+      "number": 84,
+      "lng": 4.89422119,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012110846",
+      "suffix_letter": "A",
+      "bag_id": "0363010012109146",
+      "lat": 52.35927673
+    },
+    "pk": 34,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 34
+    },
+    "pk": 34,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Slotermeerlaan",
+      "city": "Amsterdam",
+      "suffix": "42",
+      "number": 103,
+      "lng": 4.81997289,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012073421",
+      "suffix_letter": "L",
+      "bag_id": "0363010012073107",
+      "lat": 52.37937139
+    },
+    "pk": 35,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 35
+    },
+    "pk": 35,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Overschiestraat",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 170,
+      "lng": 4.83922041,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012155843",
+      "suffix_letter": "E",
+      "bag_id": "0363010012153773",
+      "lat": 52.34784828
+    },
+    "pk": 36,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 36
+    },
+    "pk": 36,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Overschiestraat",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 170,
+      "lng": 4.8392062,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012155844",
+      "suffix_letter": "E",
+      "bag_id": "0363010012153774",
+      "lat": 52.34784798
+    },
+    "pk": 37,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 37
+    },
+    "pk": 37,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Overschiestraat",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 170,
+      "lng": 4.83918582,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012155845",
+      "suffix_letter": "E",
+      "bag_id": "0363010012153775",
+      "lat": 52.34784977
+    },
+    "pk": 38,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 38
+    },
+    "pk": 38,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Voorburgstraat",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 260,
+      "lng": 4.83833762,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200011950931",
+      "suffix_letter": "A",
+      "bag_id": "0363010011950746",
+      "lat": 52.34869199
+    },
+    "pk": 39,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 39
+    },
+    "pk": 39,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bijlmerplein",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 858,
+      "lng": 4.95439666,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012164909",
+      "suffix_letter": "A",
+      "bag_id": "0363010012162799",
+      "lat": 52.31354015
+    },
+    "pk": 40,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 40
+    },
+    "pk": 40,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bijlmerplein",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 896,
+      "lng": 4.9518313,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013036840",
+      "suffix_letter": "A",
+      "bag_id": "0363010012576752",
+      "lat": 52.31300512
+    },
+    "pk": 41,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 41
+    },
+    "pk": 41,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bijlmerplein",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 896,
+      "lng": 4.95182426,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013036841",
+      "suffix_letter": "A",
+      "bag_id": "0363010012576753",
+      "lat": 52.31301296
+    },
+    "pk": 42,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 42
+    },
+    "pk": 42,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bijlmerplein",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 896,
+      "lng": 4.95181398,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013036842",
+      "suffix_letter": "B",
+      "bag_id": "0363010012576754",
+      "lat": 52.31302278
+    },
+    "pk": 43,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 43
+    },
+    "pk": 43,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Bijlmerplein",
+      "city": "Amsterdam",
+      "suffix": "2",
+      "number": 896,
+      "lng": 4.95179995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200013036843",
+      "suffix_letter": "B",
+      "bag_id": "0363010012576755",
+      "lat": 52.31303323
+    },
+    "pk": 44,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 44
+    },
+    "pk": 44,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Prinsengracht",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 1055,
+      "lng": 4.8990362,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000501743",
+      "suffix_letter": "B",
+      "bag_id": "0363010001019871",
+      "lat": 52.36235862
+    },
+    "pk": 45,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 45
+    },
+    "pk": 45,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Karspeldreef",
+      "city": "Amsterdam",
+      "suffix": "10",
+      "number": 1450,
+      "lng": 4.98280107,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012105177",
+      "suffix_letter": "A",
+      "bag_id": "0363010012103581",
+      "lat": 52.31702767
+    },
+    "pk": 46,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 46
+    },
+    "pk": 46,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Karspeldreef",
+      "city": "Amsterdam",
+      "suffix": "29",
+      "number": 1450,
+      "lng": 4.98206846,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200012105176",
+      "suffix_letter": "A",
+      "bag_id": "0363010012103580",
+      "lat": 52.31675487
+    },
+    "pk": 47,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 47
+    },
+    "pk": 47,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000462029",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006591",
+      "lat": 52.34019851
+    },
+    "pk": 48,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 48
+    },
+    "pk": 48,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "10",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466499",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006600",
+      "lat": 52.34019851
+    },
+    "pk": 49,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 49
+    },
+    "pk": 49,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "11",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466500",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006601",
+      "lat": 52.34019851
+    },
+    "pk": 50,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 50
+    },
+    "pk": 50,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "12",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466501",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006602",
+      "lat": 52.34019851
+    },
+    "pk": 51,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 51
+    },
+    "pk": 51,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "13",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466502",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006644",
+      "lat": 52.34019851
+    },
+    "pk": 52,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 52
+    },
+    "pk": 52,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "14",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466503",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006603",
+      "lat": 52.34019851
+    },
+    "pk": 53,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 53
+    },
+    "pk": 53,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "15",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466504",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006604",
+      "lat": 52.34019851
+    },
+    "pk": 54,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 54
+    },
+    "pk": 54,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "16",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466498",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006599",
+      "lat": 52.34019851
+    },
+    "pk": 55,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 55
+    },
+    "pk": 55,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "17",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466505",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006605",
+      "lat": 52.34019851
+    },
+    "pk": 56,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 56
+    },
+    "pk": 56,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "18",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466506",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006606",
+      "lat": 52.34019851
+    },
+    "pk": 57,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 57
+    },
+    "pk": 57,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "19",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466507",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006607",
+      "lat": 52.34019851
+    },
+    "pk": 58,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 58
+    },
+    "pk": 58,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "20",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466508",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006608",
+      "lat": 52.34019851
+    },
+    "pk": 59,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 59
+    },
+    "pk": 59,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "21",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466509",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006609",
+      "lat": 52.34019851
+    },
+    "pk": 60,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 60
+    },
+    "pk": 60,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "23",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466510",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006610",
+      "lat": 52.34019851
+    },
+    "pk": 61,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 61
+    },
+    "pk": 61,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "25",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466511",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006611",
+      "lat": 52.34019851
+    },
+    "pk": 62,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 62
+    },
+    "pk": 62,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "27",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466512",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006612",
+      "lat": 52.34019851
+    },
+    "pk": 63,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 63
+    },
+    "pk": 63,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "29",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466513",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006613",
+      "lat": 52.34019851
+    },
+    "pk": 64,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 64
+    },
+    "pk": 64,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "3",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466485",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006592",
+      "lat": 52.34019851
+    },
+    "pk": 65,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 65
+    },
+    "pk": 65,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "31",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466514",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006614",
+      "lat": 52.34019851
+    },
+    "pk": 66,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 66
+    },
+    "pk": 66,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "33",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466515",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006615",
+      "lat": 52.34019851
+    },
+    "pk": 67,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 67
+    },
+    "pk": 67,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "35",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466516",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006616",
+      "lat": 52.34019851
+    },
+    "pk": 68,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 68
+    },
+    "pk": 68,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "37",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466517",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006617",
+      "lat": 52.34019851
+    },
+    "pk": 69,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 69
+    },
+    "pk": 69,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "39",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466518",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006618",
+      "lat": 52.34019851
+    },
+    "pk": 70,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 70
+    },
+    "pk": 70,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466486",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006593",
+      "lat": 52.34019851
+    },
+    "pk": 71,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 71
+    },
+    "pk": 71,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "5",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466487",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006594",
+      "lat": 52.34019851
+    },
+    "pk": 72,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 72
+    },
+    "pk": 72,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "6",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466488",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006595",
+      "lat": 52.34019851
+    },
+    "pk": 73,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 73
+    },
+    "pk": 73,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "7",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466489",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006596",
+      "lat": 52.34019851
+    },
+    "pk": 74,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 74
+    },
+    "pk": 74,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "8",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466490",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006597",
+      "lat": 52.34019851
+    },
+    "pk": 75,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 75
+    },
+    "pk": 75,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "9",
+      "number": 3601,
+      "lng": 4.87026995,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466497",
+      "suffix_letter": "A",
+      "bag_id": "0363010001006598",
+      "lat": 52.34019851
+    },
+    "pk": 76,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 76
+    },
+    "pk": 76,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "10",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466523",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006623",
+      "lat": 52.34020795
+    },
+    "pk": 77,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 77
+    },
+    "pk": 77,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "11",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466524",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006624",
+      "lat": 52.34020795
+    },
+    "pk": 78,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 78
+    },
+    "pk": 78,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "12",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466525",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006625",
+      "lat": 52.34020795
+    },
+    "pk": 79,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 79
+    },
+    "pk": 79,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "13",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466526",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006626",
+      "lat": 52.34020795
+    },
+    "pk": 80,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 80
+    },
+    "pk": 80,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "14",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466527",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006627",
+      "lat": 52.34020795
+    },
+    "pk": 81,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 81
+    },
+    "pk": 81,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "15",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466528",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006628",
+      "lat": 52.34020795
+    },
+    "pk": 82,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 82
+    },
+    "pk": 82,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "16",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466529",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006629",
+      "lat": 52.34020795
+    },
+    "pk": 83,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 83
+    },
+    "pk": 83,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "17",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466530",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006630",
+      "lat": 52.34020795
+    },
+    "pk": 84,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 84
+    },
+    "pk": 84,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "18",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466531",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006631",
+      "lat": 52.34020795
+    },
+    "pk": 85,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 85
+    },
+    "pk": 85,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "19",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466532",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006632",
+      "lat": 52.34020795
+    },
+    "pk": 86,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 86
+    },
+    "pk": 86,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "20",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466533",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006633",
+      "lat": 52.34020795
+    },
+    "pk": 87,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 87
+    },
+    "pk": 87,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "21",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466534",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006634",
+      "lat": 52.34020795
+    },
+    "pk": 88,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 88
+    },
+    "pk": 88,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "23",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466535",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006635",
+      "lat": 52.34020795
+    },
+    "pk": 89,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 89
+    },
+    "pk": 89,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "25",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466536",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006636",
+      "lat": 52.34020795
+    },
+    "pk": 90,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 90
+    },
+    "pk": 90,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "27",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466537",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006637",
+      "lat": 52.34020795
+    },
+    "pk": 91,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 91
+    },
+    "pk": 91,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "29",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466538",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006638",
+      "lat": 52.34020795
+    },
+    "pk": 92,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 92
+    },
+    "pk": 92,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "31",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466539",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006639",
+      "lat": 52.34020795
+    },
+    "pk": 93,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 93
+    },
+    "pk": 93,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "33",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466540",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006640",
+      "lat": 52.34020795
+    },
+    "pk": 94,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 94
+    },
+    "pk": 94,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "35",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466541",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006641",
+      "lat": 52.34020795
+    },
+    "pk": 95,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 95
+    },
+    "pk": 95,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "4",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466519",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006619",
+      "lat": 52.34020795
+    },
+    "pk": 96,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 96
+    },
+    "pk": 96,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "6",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466520",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006620",
+      "lat": 52.34020795
+    },
+    "pk": 97,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 97
+    },
+    "pk": 97,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "8",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466521",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006621",
+      "lat": 52.34020795
+    },
+    "pk": 98,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 98
+    },
+    "pk": 98,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Strawinskylaan",
+      "city": "Amsterdam",
+      "suffix": "9",
+      "number": 3701,
+      "lng": 4.87037256,
+      "postal_code": null,
+      "nummeraanduiding_id": "0363200000466522",
+      "suffix_letter": "B",
+      "bag_id": "0363010001006622",
+      "lat": 52.34020795
+    },
+    "pk": 99,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 99
+    },
+    "pk": 99,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Berberisstraat",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 1,
+      "lng": 4.91675789,
+      "postal_code": "1032EJ",
+      "nummeraanduiding_id": "0363200000043636",
+      "suffix_letter": "A",
+      "bag_id": "0363010000581077",
+      "lat": 52.39265595
+    },
+    "pk": 100,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 100
+    },
+    "pk": 100,
+    "model": "project.saneringsadres"
+  }
+]
