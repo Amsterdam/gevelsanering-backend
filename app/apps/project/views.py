@@ -17,7 +17,10 @@ from apps.project.serializers import (
 class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelViewSet):
     queryset = (
         SaneringsProject.objects.select_related("contactpersoon")
-        .annotate(num_adressen=Count("saneringsadres"))
+        .annotate(
+            num_adressen=Count("saneringsadres", distinct=True),
+            num_uitvoeringsprojecten=Count("uitvoeringsproject", distinct=True),
+        )
         .order_by("id")
     )
     serializer_class = SaneringsProjectSerializer

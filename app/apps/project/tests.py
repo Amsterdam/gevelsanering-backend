@@ -104,6 +104,42 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(response.data["count"], 1)
         self.assertEqual(response.data["results"][0]["id"], self.project.pk)
 
+    def test_saneringsproject_counts_do_not_multiply_related_rows(self):
+        for naam in ("Execution C", "Execution D"):
+            UitvoeringsProject.objects.create(
+                naam=naam,
+                saneringsproject=self.project,
+                contactpersoon=self.contact,
+            )
+        SaneringsAdres.objects.create(
+            sanerings_project=self.project, adres=self.address, status="Nieuw"
+        )
+        empty_project = SaneringsProject.objects.create(
+            naam="Empty project", contactpersoon=self.contact
+        )
+
+        response = self.client.get(reverse("saneringsproject-list"))
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        results = {project["id"]: project for project in response.data["results"]}
+        for project, num_adressen, num_uitvoeringsprojecten in (
+            (self.project, 2, 3),
+            (self.other_project, 1, 1),
+            (empty_project, 0, 0),
+        ):
+            with self.subTest(project=project.pk):
+                self.assertEqual(results[project.pk]["num_adressen"], num_adressen)
+                self.assertEqual(
+                    results[project.pk]["num_uitvoeringsprojecten"],
+                    num_uitvoeringsprojecten,
+                )
+                detail = self.client.get(
+                    reverse("saneringsproject-detail", args=[project.pk])
+                )
+                self.assertEqual(detail.status_code, status.HTTP_200_OK)
+                self.assertEqual(
+                    detail.data["num_uitvoeringsprojecten"], num_uitvoeringsprojecten
+                )
+
     def test_create_saneringsproject_with_new_contact(self):
         response = self.client.post(
             reverse("saneringsproject-list"),
@@ -116,6 +152,7 @@ class ProjectAPITests(APITestCase):
         self.assertNotEqual(project.contactpersoon_id, self.contact.pk)
         self.assertEqual(project.contactpersoon.email, self.contact_data["email"])
         self.assertFalse(project.saneringsadres_set.exists())
+        self.assertEqual(response.data["num_uitvoeringsprojecten"], 0)
 
     def test_create_execution_under_parent_from_url(self):
         response = self.client.post(
