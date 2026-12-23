@@ -1,7 +1,8 @@
 [
   {
     "fields": {
-      "naam": "Dummy contactpersoon 1",
+      "voornaam": "Dummy",
+      "achternaam": "contactpersoon 1",
       "email": "dummy1@example.com",
       "telefoon": "0200000001",
       "rol": "Projectleider"
@@ -11,7 +12,8 @@
   },
   {
     "fields": {
-      "naam": "Dummy contactpersoon 2",
+      "voornaam": "Dummy",
+      "achternaam": "contactpersoon 2",
       "email": "dummy2@example.com",
       "telefoon": "0200000002",
       "rol": "Projectleider"
@@ -22,7 +24,8 @@
   {
     "fields": {
       "naam": "Dummy project 1",
-      "contactpersoon": 1
+      "contactpersoon": 1,
+      "aanmaakdatum": "2026-12-23T09:00:00Z"
     },
     "pk": 1,
     "model": "project.saneringsproject"
@@ -30,7 +33,8 @@
   {
     "fields": {
       "naam": "Dummy project 2",
-      "contactpersoon": 2
+      "contactpersoon": 2,
+      "aanmaakdatum": "2026-12-23T10:00:00Z"
     },
     "pk": 2,
     "model": "project.saneringsproject"

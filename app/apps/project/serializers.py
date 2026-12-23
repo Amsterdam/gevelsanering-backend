@@ -15,7 +15,7 @@ from apps.project.models import (
 class ContactPersoonSerializer(serializers.ModelSerializer):
     class Meta:
         model = ContactPersoon
-        fields = ("id", "email", "telefoon", "naam", "rol")
+        fields = ("id", "email", "telefoon", "voornaam", "achternaam", "rol")
         read_only_fields = ("id",)
 
 

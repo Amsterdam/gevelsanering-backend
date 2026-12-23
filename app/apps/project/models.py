@@ -4,20 +4,37 @@ from django.db import models
 class ContactPersoon(models.Model):
     email = models.EmailField()
     telefoon = models.CharField(max_length=20)
-    naam = models.CharField(max_length=255)
+    voornaam = models.CharField(max_length=255)
+    achternaam = models.CharField(max_length=255)
     rol = models.CharField(max_length=255)
 
     def __str__(self):
-        return f"{self.naam} ({self.email})"
+        return f"{self.voornaam} {self.achternaam} ({self.email})"
 
     class Meta:
         verbose_name = "Contactpersoon"
         verbose_name_plural = "Contactpersonen"
 
 
+class Aannemer(models.Model):
+    voornaam = models.CharField(max_length=255)
+    achternaam = models.CharField(max_length=255)
+    email = models.EmailField()
+    telefoon = models.CharField(max_length=20)
+    rol = models.CharField(max_length=255)
+
+    def __str__(self):
+        return f"{self.voornaam} {self.achternaam} ({self.email})"
+
+    class Meta:
+        verbose_name = "Aannemer"
+        verbose_name_plural = "Aannemers"
+
+
 class SaneringsProject(models.Model):
     naam = models.CharField(max_length=255)
     contactpersoon = models.ForeignKey(ContactPersoon, on_delete=models.PROTECT)
+    aanmaakdatum = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return self.naam
@@ -31,6 +48,8 @@ class UitvoeringsProject(models.Model):
     naam = models.CharField(max_length=255)
     saneringsproject = models.ForeignKey(SaneringsProject, on_delete=models.PROTECT)
     contactpersoon = models.ForeignKey(ContactPersoon, on_delete=models.PROTECT)
+    aannemer = models.ForeignKey(Aannemer, on_delete=models.PROTECT)
+    aanmaakdatum = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f"{self.saneringsproject} - uitvoeringsproject {self.pk}"

@@ -22,7 +22,8 @@ class ProjectAPITests(APITestCase):
         cls.contact_data = {
             "email": "contact@example.com",
             "telefoon": "0201234567",
-            "naam": "Contact",
+            "voornaam": "Jan",
+            "achternaam": "de Vries",
             "rol": "Projectleider",
         }
         cls.contact = ContactPersoon.objects.create(**cls.contact_data)
@@ -83,6 +84,11 @@ class ProjectAPITests(APITestCase):
                     response.data["results"][0]["contactpersoon"]["email"],
                     self.contact.email,
                 )
+                for field in ("voornaam", "achternaam"):
+                    self.assertEqual(
+                        response.data["results"][0]["contactpersoon"][field],
+                        self.contact_data[field],
+                    )
                 self.assertEqual(response.data["results"][0]["num_adressen"], 1)
                 if basename == "uitvoeringsproject":
                     self.assertEqual(response.data["results"][0]["naam"], project.naam)
@@ -151,6 +157,13 @@ class ProjectAPITests(APITestCase):
         self.assertEqual(project.naam, "Nieuw project")
         self.assertNotEqual(project.contactpersoon_id, self.contact.pk)
         self.assertEqual(project.contactpersoon.email, self.contact_data["email"])
+        for field in ("voornaam", "achternaam"):
+            self.assertEqual(
+                getattr(project.contactpersoon, field), self.contact_data[field]
+            )
+            self.assertEqual(
+                response.data["contactpersoon"][field], self.contact_data[field]
+            )
         self.assertFalse(project.saneringsadres_set.exists())
         self.assertEqual(response.data["num_uitvoeringsprojecten"], 0)
 
@@ -183,7 +196,11 @@ class ProjectAPITests(APITestCase):
         ):
             for nested_contact in (
                 None,
-                {**self.contact_data, "naam": "Ignored"},
+                {
+                    **self.contact_data,
+                    "voornaam": "Ignored",
+                    "achternaam": "Ignored",
+                },
                 {"email": "invalid"},
             ):
                 with self.subTest(model=model.__name__, contact=nested_contact):
@@ -205,7 +222,10 @@ class ProjectAPITests(APITestCase):
                         self.assertEqual(project.saneringsproject_id, self.project.pk)
                     self.assertEqual(ContactPersoon.objects.count(), 1)
                     self.contact.refresh_from_db()
-                    self.assertEqual(self.contact.naam, self.contact_data["naam"])
+                    for field in ("voornaam", "achternaam"):
+                        self.assertEqual(
+                            getattr(self.contact, field), self.contact_data[field]
+                        )
 
     def test_invalid_contact_id_does_not_fall_back_to_nested_contact(self):
         for url in (

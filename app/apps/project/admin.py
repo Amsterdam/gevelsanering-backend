@@ -11,9 +11,9 @@ from apps.project.models import (
 
 @admin.register(ContactPersoon)
 class ContactPersoonAdmin(admin.ModelAdmin):
-    ordering = ("naam", "id")
-    list_display = ("naam", "email", "telefoon", "rol")
-    search_fields = ("naam", "email", "telefoon", "rol")
+    ordering = ("achternaam", "voornaam", "id")
+    list_display = ("voornaam", "achternaam", "email", "telefoon", "rol")
+    search_fields = ("voornaam", "achternaam", "email", "telefoon", "rol")
     list_filter = ("rol",)
 
 
@@ -35,7 +35,12 @@ class UitvoeringsAdresInline(admin.TabularInline):
 class SaneringsProjectAdmin(admin.ModelAdmin):
     ordering = ("naam", "id")
     list_display = ("id", "naam", "contactpersoon")
-    search_fields = ("naam", "contactpersoon__naam", "contactpersoon__email")
+    search_fields = (
+        "naam",
+        "contactpersoon__voornaam",
+        "contactpersoon__achternaam",
+        "contactpersoon__email",
+    )
     autocomplete_fields = ("contactpersoon",)
     list_select_related = ("contactpersoon",)
     inlines = (SaneringsAdresInline,)
@@ -47,7 +52,8 @@ class UitvoeringsProjectAdmin(admin.ModelAdmin):
     list_display = ("id", "saneringsproject", "contactpersoon")
     search_fields = (
         "saneringsproject__naam",
-        "contactpersoon__naam",
+        "contactpersoon__voornaam",
+        "contactpersoon__achternaam",
         "contactpersoon__email",
     )
     autocomplete_fields = ("saneringsproject", "contactpersoon")
