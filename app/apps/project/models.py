@@ -10,6 +10,10 @@ class ContactPersoon(models.Model):
     def __str__(self):
         return f"{self.naam} ({self.email})"
 
+    class Meta:
+        verbose_name = "Contactpersoon"
+        verbose_name_plural = "Contactpersonen"
+
 
 class SaneringsProject(models.Model):
     naam = models.CharField(max_length=255)
@@ -17,6 +21,10 @@ class SaneringsProject(models.Model):
 
     def __str__(self):
         return self.naam
+
+    class Meta:
+        verbose_name = "Saneringsproject"
+        verbose_name_plural = "Saneringsprojecten"
 
 
 class UitvoeringsProject(models.Model):
@@ -27,6 +35,10 @@ class UitvoeringsProject(models.Model):
     def __str__(self):
         return f"{self.saneringsproject} - uitvoeringsproject {self.pk}"
 
+    class Meta:
+        verbose_name = "Uitvoeringsproject"
+        verbose_name_plural = "Uitvoeringsprojecten"
+
 
 ## Koppelingen
 class SaneringsAdres(models.Model):
@@ -36,6 +48,10 @@ class SaneringsAdres(models.Model):
 
     def __str__(self):
         return f"{self.sanerings_project} - {self.adres}"
+
+    class Meta:
+        verbose_name = "Saneringsadres"
+        verbose_name_plural = "Saneringsadressen"
 
 
 # Een adres zit normaalgesproken maar in 1 uitvoeringsproject. Toch voorzie ik dat als er iets misloopt bij
@@ -49,3 +65,7 @@ class UitvoeringsAdres(models.Model):
 
     def __str__(self):
         return f"{self.uitvoerings_project} - {self.sanerings_adres.adres}"
+
+    class Meta:
+        verbose_name = "Uitvoeringsadres"
+        verbose_name_plural = "Uitvoeringsadressen"
