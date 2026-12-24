@@ -1,0 +1,2542 @@
+[
+  {
+    "fields": {
+      "voornaam": "Katrien",
+      "achternaam": "Duck",
+      "email": "katrien.duck@example.com",
+      "telefoon": "0200000001",
+      "rol": "Projectleider"
+    },
+    "pk": 1,
+    "model": "project.contactpersoon"
+  },
+  {
+    "fields": {
+      "voornaam": "Dagobert",
+      "achternaam": "Duck",
+      "email": "dagobert.duck@example.com",
+      "telefoon": "0200000002",
+      "rol": "Projectleider"
+    },
+    "pk": 2,
+    "model": "project.contactpersoon"
+  },
+  {
+    "fields": {
+      "naam": "Noord 1",
+      "contactpersoon": 1,
+      "aanmaakdatum": "2026-12-23T09:00:00Z"
+    },
+    "pk": 1,
+    "model": "project.saneringsproject"
+  },
+  {
+    "fields": {
+      "naam": "Noord 2",
+      "contactpersoon": 2,
+      "aanmaakdatum": "2026-12-23T10:00:00Z"
+    },
+    "pk": 2,
+    "model": "project.saneringsproject"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 41,
+      "lng": 4.91360205,
+      "postal_code": "1021HS",
+      "nummeraanduiding_id": "0363200012157229",
+      "suffix_letter": "A",
+      "bag_id": "0363010012155145",
+      "lat": 52.38329803
+    },
+    "pk": 1,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 1
+    },
+    "pk": 1,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 41,
+      "lng": 4.91359792,
+      "postal_code": "1021HS",
+      "nummeraanduiding_id": "0363200012157230",
+      "suffix_letter": "B",
+      "bag_id": "0363010012155146",
+      "lat": 52.38330758
+    },
+    "pk": 2,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 2
+    },
+    "pk": 2,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 41,
+      "lng": 4.91359428,
+      "postal_code": "1021HS",
+      "nummeraanduiding_id": "0363200012157231",
+      "suffix_letter": "C",
+      "bag_id": "0363010012155147",
+      "lat": 52.3833218
+    },
+    "pk": 3,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 3
+    },
+    "pk": 3,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 43,
+      "lng": 4.91371397,
+      "postal_code": "1021HS",
+      "nummeraanduiding_id": "0363200000201305",
+      "suffix_letter": null,
+      "bag_id": "0363010000740703",
+      "lat": 52.38329665
+    },
+    "pk": 4,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 4
+    },
+    "pk": 4,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 45,
+      "lng": 4.91378722,
+      "postal_code": "1021HS",
+      "nummeraanduiding_id": "0363200000201308",
+      "suffix_letter": null,
+      "bag_id": "0363010000740706",
+      "lat": 52.38331492
+    },
+    "pk": 5,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 5
+    },
+    "pk": 5,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 47,
+      "lng": 4.91387525,
+      "postal_code": "1021HT",
+      "nummeraanduiding_id": "0363200000201311",
+      "suffix_letter": null,
+      "bag_id": "0363010000740709",
+      "lat": 52.38332426
+    },
+    "pk": 6,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 6
+    },
+    "pk": 6,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 49,
+      "lng": 4.91399274,
+      "postal_code": "1021HT",
+      "nummeraanduiding_id": "0363200000201314",
+      "suffix_letter": null,
+      "bag_id": "0363010000740712",
+      "lat": 52.38332473
+    },
+    "pk": 7,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 7
+    },
+    "pk": 7,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 51,
+      "lng": 4.91406608,
+      "postal_code": "1021HT",
+      "nummeraanduiding_id": "0363200000201317",
+      "suffix_letter": null,
+      "bag_id": "0363010000740715",
+      "lat": 52.38333401
+    },
+    "pk": 8,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 8
+    },
+    "pk": 8,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 53,
+      "lng": 4.91419798,
+      "postal_code": "1021HT",
+      "nummeraanduiding_id": "0363200000201320",
+      "suffix_letter": null,
+      "bag_id": "0363010000740718",
+      "lat": 52.3833615
+    },
+    "pk": 9,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 9
+    },
+    "pk": 9,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Meeuwenlaan",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 55,
+      "lng": 4.91427104,
+      "postal_code": "1021HT",
+      "nummeraanduiding_id": "0363200000201323",
+      "suffix_letter": null,
+      "bag_id": "0363010000740721",
+      "lat": 52.38339774
+    },
+    "pk": 10,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 10
+    },
+    "pk": 10,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 5,
+      "lng": 4.91137165,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021488",
+      "suffix_letter": null,
+      "bag_id": "0363010000558645",
+      "lat": 52.38394336
+    },
+    "pk": 11,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 11
+    },
+    "pk": 11,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91144461,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021489",
+      "suffix_letter": null,
+      "bag_id": "0363010000558646",
+      "lat": 52.38398859
+    },
+    "pk": 12,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 12
+    },
+    "pk": 12,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 7,
+      "lng": 4.91148828,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021490",
+      "suffix_letter": null,
+      "bag_id": "0363010000558647",
+      "lat": 52.38402472
+    },
+    "pk": 13,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 13
+    },
+    "pk": 13,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.91154655,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021491",
+      "suffix_letter": null,
+      "bag_id": "0363010000558648",
+      "lat": 52.38406989
+    },
+    "pk": 14,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 14
+    },
+    "pk": 14,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 9,
+      "lng": 4.91160492,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021492",
+      "suffix_letter": null,
+      "bag_id": "0363010000558649",
+      "lat": 52.38410608
+    },
+    "pk": 15,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 15
+    },
+    "pk": 15,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.91167784,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200012153605",
+      "suffix_letter": "A",
+      "bag_id": "0363010012151552",
+      "lat": 52.38414074
+    },
+    "pk": 16,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 16
+    },
+    "pk": 16,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.91168886,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200012153606",
+      "suffix_letter": "B",
+      "bag_id": "0363010012151553",
+      "lat": 52.38414405
+    },
+    "pk": 17,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 17
+    },
+    "pk": 17,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.91168523,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200012153607",
+      "suffix_letter": "C",
+      "bag_id": "0363010012151554",
+      "lat": 52.38413902
+    },
+    "pk": 18,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 18
+    },
+    "pk": 18,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 11,
+      "lng": 4.91186756,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021494",
+      "suffix_letter": null,
+      "bag_id": "0363010000558651",
+      "lat": 52.38426891
+    },
+    "pk": 19,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 19
+    },
+    "pk": 19,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Adelaarsweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 11,
+      "lng": 4.91195491,
+      "postal_code": "1021BM",
+      "nummeraanduiding_id": "0363200000021495",
+      "suffix_letter": "A",
+      "bag_id": "0363010000558652",
+      "lat": 52.38434116
+    },
+    "pk": 20,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 20
+    },
+    "pk": 20,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 6,
+      "lng": 4.91310943,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120019",
+      "suffix_letter": null,
+      "bag_id": "0363010000657960",
+      "lat": 52.38901039
+    },
+    "pk": 21,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 21
+    },
+    "pk": 21,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 6,
+      "lng": 4.91310943,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120018",
+      "suffix_letter": null,
+      "bag_id": "0363010000657959",
+      "lat": 52.38901039
+    },
+    "pk": 22,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 22
+    },
+    "pk": 22,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.91307947,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120020",
+      "suffix_letter": null,
+      "bag_id": "0363010000657961",
+      "lat": 52.3890642
+    },
+    "pk": 23,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 23
+    },
+    "pk": 23,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 10,
+      "lng": 4.91304971,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120022",
+      "suffix_letter": null,
+      "bag_id": "0363010000657963",
+      "lat": 52.38910003
+    },
+    "pk": 24,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 24
+    },
+    "pk": 24,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 10,
+      "lng": 4.91304971,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120021",
+      "suffix_letter": null,
+      "bag_id": "0363010000657962",
+      "lat": 52.38910003
+    },
+    "pk": 25,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 25
+    },
+    "pk": 25,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 11,
+      "lng": 4.9130261,
+      "postal_code": "1031BM",
+      "nummeraanduiding_id": "0363200000120024",
+      "suffix_letter": null,
+      "bag_id": "0363010000657965",
+      "lat": 52.38856067
+    },
+    "pk": 26,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 26
+    },
+    "pk": 26,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 11,
+      "lng": 4.9130261,
+      "postal_code": "1031BM",
+      "nummeraanduiding_id": "0363200000120023",
+      "suffix_letter": null,
+      "bag_id": "0363010000657964",
+      "lat": 52.38856067
+    },
+    "pk": 27,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 27
+    },
+    "pk": 27,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 12,
+      "lng": 4.91303464,
+      "postal_code": "1031BR",
+      "nummeraanduiding_id": "0363200000120025",
+      "suffix_letter": null,
+      "bag_id": "0363010000657966",
+      "lat": 52.38913592
+    },
+    "pk": 28,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 28
+    },
+    "pk": 28,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "1",
+      "number": 13,
+      "lng": 4.91299624,
+      "postal_code": "1031BM",
+      "nummeraanduiding_id": "0363200000120027",
+      "suffix_letter": null,
+      "bag_id": "0363010000657968",
+      "lat": 52.38860549
+    },
+    "pk": 29,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 29
+    },
+    "pk": 29,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hagedoornweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 13,
+      "lng": 4.91299624,
+      "postal_code": "1031BM",
+      "nummeraanduiding_id": "0363200000120026",
+      "suffix_letter": null,
+      "bag_id": "0363010000657967",
+      "lat": 52.38860549
+    },
+    "pk": 30,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 30
+    },
+    "pk": 30,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 2,
+      "lng": 4.91384756,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200000158669",
+      "suffix_letter": null,
+      "bag_id": "0363010000976042",
+      "lat": 52.39279715
+    },
+    "pk": 31,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 31
+    },
+    "pk": 31,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 5,
+      "lng": 4.91377814,
+      "postal_code": "1032HD",
+      "nummeraanduiding_id": "0363200012154966",
+      "suffix_letter": null,
+      "bag_id": "0363010012152903",
+      "lat": 52.3937945
+    },
+    "pk": 32,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 32
+    },
+    "pk": 32,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91394915,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200011942666",
+      "suffix_letter": null,
+      "bag_id": "0363010011942444",
+      "lat": 52.3929144
+    },
+    "pk": 33,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 33
+    },
+    "pk": 33,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.91399245,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200000158679",
+      "suffix_letter": null,
+      "bag_id": "0363010000696974",
+      "lat": 52.39298647
+    },
+    "pk": 34,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 34
+    },
+    "pk": 34,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": "H",
+      "number": 9,
+      "lng": 4.91383556,
+      "postal_code": "1032HD",
+      "nummeraanduiding_id": "0363200000158680",
+      "suffix_letter": null,
+      "bag_id": "0363010000696975",
+      "lat": 52.39392056
+    },
+    "pk": 35,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 35
+    },
+    "pk": 35,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.91402145,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200000158682",
+      "suffix_letter": null,
+      "bag_id": "0363010000696977",
+      "lat": 52.39302254
+    },
+    "pk": 36,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 36
+    },
+    "pk": 36,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 11,
+      "lng": 4.91384987,
+      "postal_code": "1032HD",
+      "nummeraanduiding_id": "0363200000158683",
+      "suffix_letter": null,
+      "bag_id": "0363010000696978",
+      "lat": 52.39395657
+    },
+    "pk": 37,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 37
+    },
+    "pk": 37,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 12,
+      "lng": 4.9140517,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200011951058",
+      "suffix_letter": null,
+      "bag_id": "0363010011950860",
+      "lat": 52.39309004
+    },
+    "pk": 38,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 38
+    },
+    "pk": 38,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 13,
+      "lng": 4.91386408,
+      "postal_code": "1032HD",
+      "nummeraanduiding_id": "0363200000158686",
+      "suffix_letter": null,
+      "bag_id": "0363010000961038",
+      "lat": 52.39400156
+    },
+    "pk": 39,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 39
+    },
+    "pk": 39,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Kamperfoelieweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 14,
+      "lng": 4.91407896,
+      "postal_code": "1032HN",
+      "nummeraanduiding_id": "0363200011942712",
+      "suffix_letter": null,
+      "bag_id": "0363010011942446",
+      "lat": 52.39313961
+    },
+    "pk": 40,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 40
+    },
+    "pk": 40,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 2,
+      "lng": 4.91145916,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200000206956",
+      "suffix_letter": null,
+      "bag_id": "0363010000746322",
+      "lat": 52.39084625
+    },
+    "pk": 41,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 41
+    },
+    "pk": 41,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91196989,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089703",
+      "suffix_letter": "A",
+      "bag_id": "0363010012088340",
+      "lat": 52.39122718
+    },
+    "pk": 42,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 42
+    },
+    "pk": 42,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91198469,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089708",
+      "suffix_letter": "B",
+      "bag_id": "0363010012088345",
+      "lat": 52.3912314
+    },
+    "pk": 43,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 43
+    },
+    "pk": 43,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91211477,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089704",
+      "suffix_letter": "C",
+      "bag_id": "0363010012088341",
+      "lat": 52.39127015
+    },
+    "pk": 44,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 44
+    },
+    "pk": 44,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91210492,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089709",
+      "suffix_letter": "D",
+      "bag_id": "0363010012088346",
+      "lat": 52.39126746
+    },
+    "pk": 45,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 45
+    },
+    "pk": 45,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91226706,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089705",
+      "suffix_letter": "E",
+      "bag_id": "0363010012088342",
+      "lat": 52.39131502
+    },
+    "pk": 46,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 46
+    },
+    "pk": 46,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91230716,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089710",
+      "suffix_letter": "F",
+      "bag_id": "0363010012088347",
+      "lat": 52.39132502
+    },
+    "pk": 47,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 47
+    },
+    "pk": 47,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91233924,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089711",
+      "suffix_letter": "G",
+      "bag_id": "0363010012088348",
+      "lat": 52.39133272
+    },
+    "pk": 48,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 48
+    },
+    "pk": 48,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.91243114,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089706",
+      "suffix_letter": "A",
+      "bag_id": "0363010012088343",
+      "lat": 52.39135655
+    },
+    "pk": 49,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 49
+    },
+    "pk": 49,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Mosplein",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.9124963,
+      "postal_code": "1031AA",
+      "nummeraanduiding_id": "0363200012089712",
+      "suffix_letter": "B",
+      "bag_id": "0363010012088349",
+      "lat": 52.39145179
+    },
+    "pk": 50,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 1,
+      "adres": 50
+    },
+    "pk": 50,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 2,
+      "lng": 4.9380565,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245769",
+      "suffix_letter": null,
+      "bag_id": "0363010000786461",
+      "lat": 52.39299029
+    },
+    "pk": 51,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 51
+    },
+    "pk": 51,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 4,
+      "lng": 4.93813013,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245770",
+      "suffix_letter": null,
+      "bag_id": "0363010000786462",
+      "lat": 52.39297259
+    },
+    "pk": 52,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 52
+    },
+    "pk": 52,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.93820386,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245771",
+      "suffix_letter": null,
+      "bag_id": "0363010000786463",
+      "lat": 52.39294591
+    },
+    "pk": 53,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 53
+    },
+    "pk": 53,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.93827749,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245772",
+      "suffix_letter": null,
+      "bag_id": "0363010000786464",
+      "lat": 52.39292821
+    },
+    "pk": 54,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 54
+    },
+    "pk": 54,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.93835113,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245773",
+      "suffix_letter": null,
+      "bag_id": "0363010000786465",
+      "lat": 52.39291052
+    },
+    "pk": 55,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 55
+    },
+    "pk": 55,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 12,
+      "lng": 4.93842485,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245774",
+      "suffix_letter": null,
+      "bag_id": "0363010000786466",
+      "lat": 52.39288383
+    },
+    "pk": 56,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 56
+    },
+    "pk": 56,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 14,
+      "lng": 4.93849849,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245775",
+      "suffix_letter": null,
+      "bag_id": "0363010000786467",
+      "lat": 52.39286614
+    },
+    "pk": 57,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 57
+    },
+    "pk": 57,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 16,
+      "lng": 4.93857221,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245776",
+      "suffix_letter": null,
+      "bag_id": "0363010000786468",
+      "lat": 52.39283945
+    },
+    "pk": 58,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 58
+    },
+    "pk": 58,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 18,
+      "lng": 4.93882277,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245777",
+      "suffix_letter": null,
+      "bag_id": "0363010000786469",
+      "lat": 52.39275951
+    },
+    "pk": 59,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 59
+    },
+    "pk": 59,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Purmerweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 20,
+      "lng": 4.93889641,
+      "postal_code": "1023BA",
+      "nummeraanduiding_id": "0363200000245778",
+      "suffix_letter": null,
+      "bag_id": "0363010000786470",
+      "lat": 52.39274182
+    },
+    "pk": 60,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 60
+    },
+    "pk": 60,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 1,
+      "lng": 4.92495546,
+      "postal_code": "1025PR",
+      "nummeraanduiding_id": "0363200000391734",
+      "suffix_letter": "A",
+      "bag_id": "0363010000963239",
+      "lat": 52.39125021
+    },
+    "pk": 61,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 61
+    },
+    "pk": 61,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 2,
+      "lng": 4.92528042,
+      "postal_code": "1025PV",
+      "nummeraanduiding_id": "0363200000540712",
+      "suffix_letter": "A",
+      "bag_id": "0363010001170159",
+      "lat": 52.39108071
+    },
+    "pk": 62,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 62
+    },
+    "pk": 62,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 3,
+      "lng": 4.92524589,
+      "postal_code": "1025PR",
+      "nummeraanduiding_id": "0363200000318982",
+      "suffix_letter": null,
+      "bag_id": "0363010000860656",
+      "lat": 52.39157489
+    },
+    "pk": 63,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 63
+    },
+    "pk": 63,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 3,
+      "lng": 4.92531868,
+      "postal_code": "1025PR",
+      "nummeraanduiding_id": "0363200000318983",
+      "suffix_letter": "A",
+      "bag_id": "0363010000860657",
+      "lat": 52.39163809
+    },
+    "pk": 64,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 64
+    },
+    "pk": 64,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 4,
+      "lng": 4.925733,
+      "postal_code": "1025PV",
+      "nummeraanduiding_id": "0363200000318984",
+      "suffix_letter": null,
+      "bag_id": "0363010000860658",
+      "lat": 52.3913521
+    },
+    "pk": 65,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 65
+    },
+    "pk": 65,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 4,
+      "lng": 4.9257911,
+      "postal_code": "1025PV",
+      "nummeraanduiding_id": "0363200000318985",
+      "suffix_letter": "A",
+      "bag_id": "0363010000860659",
+      "lat": 52.39141524
+    },
+    "pk": 66,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 66
+    },
+    "pk": 66,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 5,
+      "lng": 4.92537688,
+      "postal_code": "1025PR",
+      "nummeraanduiding_id": "0363200000318986",
+      "suffix_letter": null,
+      "bag_id": "0363010000860660",
+      "lat": 52.39169224
+    },
+    "pk": 67,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 67
+    },
+    "pk": 67,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.92587877,
+      "postal_code": "1025PV",
+      "nummeraanduiding_id": "0363200000318987",
+      "suffix_letter": null,
+      "bag_id": "0363010000860661",
+      "lat": 52.39146052
+    },
+    "pk": 68,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 68
+    },
+    "pk": 68,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 7,
+      "lng": 4.92544967,
+      "postal_code": "1025PR",
+      "nummeraanduiding_id": "0363200000318988",
+      "suffix_letter": null,
+      "bag_id": "0363010000860662",
+      "lat": 52.39175544
+    },
+    "pk": 69,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 69
+    },
+    "pk": 69,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Waddenweg",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.92595166,
+      "postal_code": "1025PV",
+      "nummeraanduiding_id": "0363200000318989",
+      "suffix_letter": null,
+      "bag_id": "0363010000860663",
+      "lat": 52.39151473
+    },
+    "pk": 70,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 70
+    },
+    "pk": 70,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 38,
+      "lng": 4.95832856,
+      "postal_code": "1024JZ",
+      "nummeraanduiding_id": "0363200013036592",
+      "suffix_letter": "A",
+      "bag_id": "0363010012576509",
+      "lat": 52.38972817
+    },
+    "pk": 71,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 71
+    },
+    "pk": 71,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 38,
+      "lng": 4.95834023,
+      "postal_code": "1024JZ",
+      "nummeraanduiding_id": "0363200013036593",
+      "suffix_letter": "B",
+      "bag_id": "0363010012576510",
+      "lat": 52.38971089
+    },
+    "pk": 72,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 72
+    },
+    "pk": 72,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 318,
+      "lng": 4.9636355,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012104988",
+      "suffix_letter": "A",
+      "bag_id": "0363010012103392",
+      "lat": 52.39102383
+    },
+    "pk": 73,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 73
+    },
+    "pk": 73,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 318,
+      "lng": 4.96363823,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012122352",
+      "suffix_letter": "B",
+      "bag_id": "0363010012120543",
+      "lat": 52.39102684
+    },
+    "pk": 74,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 74
+    },
+    "pk": 74,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 318,
+      "lng": 4.96364013,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012122353",
+      "suffix_letter": "C",
+      "bag_id": "0363010012120544",
+      "lat": 52.39102822
+    },
+    "pk": 75,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 75
+    },
+    "pk": 75,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 318,
+      "lng": 4.96364013,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012122354",
+      "suffix_letter": "D",
+      "bag_id": "0363010012120545",
+      "lat": 52.39102822
+    },
+    "pk": 76,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 76
+    },
+    "pk": 76,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 318,
+      "lng": 4.96363823,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012122355",
+      "suffix_letter": "E",
+      "bag_id": "0363010012120546",
+      "lat": 52.39102684
+    },
+    "pk": 77,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 77
+    },
+    "pk": 77,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 320,
+      "lng": 4.96382168,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012104989",
+      "suffix_letter": "A",
+      "bag_id": "0363010012103393",
+      "lat": 52.39107077
+    },
+    "pk": 78,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 78
+    },
+    "pk": 78,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 320,
+      "lng": 4.96376278,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012104990",
+      "suffix_letter": "B",
+      "bag_id": "0363010012103394",
+      "lat": 52.39105551
+    },
+    "pk": 79,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 79
+    },
+    "pk": 79,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Hilversumstraat",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 320,
+      "lng": 4.9636993,
+      "postal_code": "1024MB",
+      "nummeraanduiding_id": "0363200012104991",
+      "suffix_letter": "C",
+      "bag_id": "0363010012103395",
+      "lat": 52.39103929
+    },
+    "pk": 80,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 80
+    },
+    "pk": 80,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 5,
+      "lng": 4.92928138,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345323",
+      "suffix_letter": null,
+      "bag_id": "0363010000887487",
+      "lat": 52.39769318
+    },
+    "pk": 81,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 81
+    },
+    "pk": 81,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.92917845,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345324",
+      "suffix_letter": null,
+      "bag_id": "0363010000887488",
+      "lat": 52.39770177
+    },
+    "pk": 82,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 82
+    },
+    "pk": 82,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 7,
+      "lng": 4.92928176,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345325",
+      "suffix_letter": null,
+      "bag_id": "0363010000887489",
+      "lat": 52.39765723
+    },
+    "pk": 83,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 83
+    },
+    "pk": 83,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.92898745,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345326",
+      "suffix_letter": null,
+      "bag_id": "0363010000887490",
+      "lat": 52.39770103
+    },
+    "pk": 84,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 84
+    },
+    "pk": 84,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 9,
+      "lng": 4.92926688,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345327",
+      "suffix_letter": null,
+      "bag_id": "0363010000887491",
+      "lat": 52.39767515
+    },
+    "pk": 85,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 85
+    },
+    "pk": 85,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.92928166,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345328",
+      "suffix_letter": null,
+      "bag_id": "0363010000887492",
+      "lat": 52.39766622
+    },
+    "pk": 86,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 86
+    },
+    "pk": 86,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 11,
+      "lng": 4.92928166,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345329",
+      "suffix_letter": null,
+      "bag_id": "0363010000887493",
+      "lat": 52.39766622
+    },
+    "pk": 87,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 87
+    },
+    "pk": 87,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 12,
+      "lng": 4.92919351,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345330",
+      "suffix_letter": null,
+      "bag_id": "0363010000887494",
+      "lat": 52.39766587
+    },
+    "pk": 88,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 88
+    },
+    "pk": 88,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 13,
+      "lng": 4.92910536,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345331",
+      "suffix_letter": null,
+      "bag_id": "0363010000887495",
+      "lat": 52.39766553
+    },
+    "pk": 89,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 89
+    },
+    "pk": 89,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Loenermark",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 14,
+      "lng": 4.92901721,
+      "postal_code": "1025SB",
+      "nummeraanduiding_id": "0363200000345332",
+      "suffix_letter": null,
+      "bag_id": "0363010000887496",
+      "lat": 52.39766519
+    },
+    "pk": 90,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 90
+    },
+    "pk": 90,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 2,
+      "lng": 4.91041355,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039258",
+      "suffix_letter": null,
+      "bag_id": "0363010000576531",
+      "lat": 52.40474594
+    },
+    "pk": 91,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 91
+    },
+    "pk": 91,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 4,
+      "lng": 4.91041355,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039259",
+      "suffix_letter": null,
+      "bag_id": "0363010000576532",
+      "lat": 52.40474594
+    },
+    "pk": 92,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 92
+    },
+    "pk": 92,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 6,
+      "lng": 4.91041355,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039260",
+      "suffix_letter": null,
+      "bag_id": "0363010000576533",
+      "lat": 52.40474594
+    },
+    "pk": 93,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 93
+    },
+    "pk": 93,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 8,
+      "lng": 4.91041355,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039261",
+      "suffix_letter": null,
+      "bag_id": "0363010000576534",
+      "lat": 52.40474594
+    },
+    "pk": 94,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 94
+    },
+    "pk": 94,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 10,
+      "lng": 4.91041345,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039262",
+      "suffix_letter": null,
+      "bag_id": "0363010000576535",
+      "lat": 52.40475493
+    },
+    "pk": 95,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 95
+    },
+    "pk": 95,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 12,
+      "lng": 4.91042814,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039263",
+      "suffix_letter": null,
+      "bag_id": "0363010000576536",
+      "lat": 52.40475499
+    },
+    "pk": 96,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 96
+    },
+    "pk": 96,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 14,
+      "lng": 4.91042814,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039264",
+      "suffix_letter": null,
+      "bag_id": "0363010000576537",
+      "lat": 52.40475499
+    },
+    "pk": 97,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 97
+    },
+    "pk": 97,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 16,
+      "lng": 4.91042805,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039265",
+      "suffix_letter": null,
+      "bag_id": "0363010000576538",
+      "lat": 52.40476397
+    },
+    "pk": 98,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 98
+    },
+    "pk": 98,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 18,
+      "lng": 4.91042805,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039266",
+      "suffix_letter": null,
+      "bag_id": "0363010000576539",
+      "lat": 52.40476397
+    },
+    "pk": 99,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 99
+    },
+    "pk": 99,
+    "model": "project.saneringsadres"
+  },
+  {
+    "fields": {
+      "street_name": "Banne Buikslootlaan",
+      "city": "Amsterdam",
+      "suffix": null,
+      "number": 20,
+      "lng": 4.91042805,
+      "postal_code": "1034BB",
+      "nummeraanduiding_id": "0363200000039267",
+      "suffix_letter": null,
+      "bag_id": "0363010000576540",
+      "lat": 52.40476397
+    },
+    "pk": 100,
+    "model": "adres.address"
+  },
+  {
+    "fields": {
+      "status": "Nieuw",
+      "sanerings_project": 2,
+      "adres": 100
+    },
+    "pk": 100,
+    "model": "project.saneringsadres"
+  }
+]
