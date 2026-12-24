@@ -190,6 +190,121 @@ class ProjectAPITests(APITestCase):
         self.assertNotEqual(execution.contactpersoon_id, self.contact.pk)
         self.assertFalse(execution.uitvoeringsadres_set.exists())
 
+    def test_create_execution_with_only_name_and_addresses(self):
+        second_address = SaneringsAdres.objects.create(
+            sanerings_project=self.project, adres=self.address, status="Nieuw"
+        )
+        ids = [self.project_address.pk, second_address.pk]
+        response = self.client.post(
+            reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
+            {"naam": "Execution", "sanerings_adres_ids": [*ids, ids[0]]},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(response.data["num_adressen"], 2)
+        self.assertIsNone(response.data["contactpersoon"])
+        self.assertEqual(response.data["sanerings_adres_ids"], ids)
+        execution = UitvoeringsProject.objects.get(pk=response.data["id"])
+        self.assertIsNone(execution.aannemer)
+        self.assertEqual(
+            list(
+                execution.uitvoeringsadres_set.order_by("sanerings_adres_id").values_list(
+                    "sanerings_adres_id", "status"
+                )
+            ),
+            [(pk, "Nieuw") for pk in ids],
+        )
+
+    def test_create_execution_rejects_addresses_of_another_project(self):
+        other_address = self.other_project.saneringsadres_set.get()
+        for ids in ([self.project_address.pk, other_address.pk], [0], ["invalid"]):
+            with self.subTest(ids=ids):
+                response = self.client.post(
+                    reverse(
+                        "saneringsproject-uitvoeringsprojecten", args=[self.project.pk]
+                    ),
+                    {"naam": "Execution", "sanerings_adres_ids": ids},
+                    format="json",
+                )
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("sanerings_adres_ids", response.data)
+                self.assertEqual(UitvoeringsProject.objects.count(), 2)
+
+    def test_update_execution_name_keeps_the_rest(self):
+        url = reverse("uitvoeringsproject-detail", args=[self.execution.pk])
+        response = self.client.patch(
+            url,
+            {"naam": "New name", "saneringsproject": self.other_project.pk},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["naam"], "New name")
+        self.assertEqual(response.data["num_adressen"], 1)
+        self.execution.refresh_from_db()
+        self.assertEqual(self.execution.naam, "New name")
+        self.assertEqual(self.execution.saneringsproject_id, self.project.pk)
+
+        for naam in ("", " ", None, "a" * 256):
+            with self.subTest(naam=naam):
+                response = self.client.patch(url, {"naam": naam}, format="json")
+                self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+                self.assertIn("naam", response.data)
+        self.execution.refresh_from_db()
+        self.assertEqual(self.execution.naam, "New name")
+
+    def test_update_execution_addresses(self):
+        url = reverse("uitvoeringsproject-detail", args=[self.execution.pk])
+        kept = self.project_address.pk
+        added, removed = (
+            SaneringsAdres.objects.create(
+                sanerings_project=self.project, adres=self.address, status="Nieuw"
+            ).pk
+            for _ in range(2)
+        )
+        UitvoeringsAdres.objects.create(
+            uitvoerings_project=self.execution,
+            sanerings_adres_id=removed,
+            status="Nieuw",
+        )
+        self.assertEqual(
+            self.client.get(url).data["sanerings_adres_ids"], [kept, removed]
+        )
+
+        response = self.client.patch(
+            url, {"sanerings_adres_ids": [added, kept, added]}, format="json"
+        )
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["naam"], "Execution A")
+        self.assertEqual(response.data["num_adressen"], 2)
+        self.assertEqual(response.data["sanerings_adres_ids"], [kept, added])
+
+        def addresses():
+            return set(
+                self.execution.uitvoeringsadres_set.values_list(
+                    "pk", "sanerings_adres_id", "status"
+                )
+            )
+
+        # The address that stays is the same record, with its own status.
+        expected = addresses()
+        self.assertIn((self.execution_address.pk, kept, "In uitvoering"), expected)
+        self.assertEqual(
+            {row[1:] for row in expected},
+            {(kept, "In uitvoering"), (added, "Nieuw")},
+        )
+        self.assertTrue(SaneringsAdres.objects.filter(pk=removed).exists())
+
+        # Addresses of another project change nothing, also not the name.
+        other = self.other_project.saneringsadres_set.get().pk
+        response = self.client.patch(
+            url, {"naam": "X", "sanerings_adres_ids": [other]}, format="json"
+        )
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("sanerings_adres_ids", response.data)
+        self.assertEqual(addresses(), expected)
+        self.execution.refresh_from_db()
+        self.assertEqual(self.execution.naam, "Execution A")
+
     def test_create_projects_with_existing_contact(self):
         for model, url in (
             (SaneringsProject, reverse("saneringsproject-list")),
@@ -538,6 +653,8 @@ class ProjectAPITests(APITestCase):
             reverse("saneringsproject-uitvoeringsprojecten", args=[self.project.pk]),
         ):
             for contact in (None, {}, {**self.contact_data, "email": "invalid"}):
+                if contact is None and "uitvoeringsprojecten" in url:
+                    continue  # An uitvoeringsproject does not need a contact.
                 with self.subTest(url=url, contact=contact):
                     data = {"naam": "Invalid"}
                     if contact is not None:
@@ -651,7 +768,7 @@ class ProjectAPITests(APITestCase):
             "/api/v1/saneringsprojecten/{id}/uitvoeringsprojecten/"
         ]["post"]["responses"]["201"]["content"]["application/json"]["schema"]
         self.assertEqual(
-            create_schema["$ref"], "#/components/schemas/UitvoeringsProject"
+            create_schema["$ref"], "#/components/schemas/UitvoeringsProjectDetail"
         )
         self.assertIn(
             "naam",

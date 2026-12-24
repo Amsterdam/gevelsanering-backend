@@ -14,7 +14,9 @@ from apps.project.serializers import (
     SaneringsAdresSerializer,
     SaneringsProjectSerializer,
     UitvoeringsAdresSerializer,
+    UitvoeringsProjectDetailSerializer,
     UitvoeringsProjectSerializer,
+    UpdateUitvoeringsProjectSerializer,
 )
 
 
@@ -154,7 +156,7 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
         methods=["GET"], responses=UitvoeringsProjectSerializer(many=True)
     )
     @extend_schema(
-        methods=["POST"], responses={201: UitvoeringsProjectSerializer}
+        methods=["POST"], responses={201: UitvoeringsProjectDetailSerializer}
     )
     @action(
         detail=True,
@@ -164,10 +166,16 @@ class SaneringsProjectViewSet(mixins.CreateModelMixin, viewsets.ReadOnlyModelVie
     def uitvoeringsprojecten(self, request, pk=None):
         project = self.get_object()
         if request.method == "POST":
-            serializer = self.get_serializer(data=request.data)
+            serializer = self.get_serializer(
+                data=request.data,
+                context={**self.get_serializer_context(), "saneringsproject": project},
+            )
             serializer.is_valid(raise_exception=True)
-            serializer.save(saneringsproject=project)
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+            instance = serializer.save(saneringsproject=project)
+            return Response(
+                UitvoeringsProjectDetailSerializer(instance).data,
+                status=status.HTTP_201_CREATED,
+            )
 
         queryset = (
             project.uitvoeringsproject_set.select_related("contactpersoon")
@@ -187,6 +195,25 @@ class UitvoeringsProjectViewSet(viewsets.ReadOnlyModelViewSet):
         .order_by("id")
     )
     serializer_class = UitvoeringsProjectSerializer
+
+    @extend_schema(responses=UitvoeringsProjectDetailSerializer)
+    def retrieve(self, request, pk=None):
+        return Response(UitvoeringsProjectDetailSerializer(self.get_object()).data)
+
+    @extend_schema(
+        description="Change the name and the addresses of an uitvoeringsproject.",
+        request=UpdateUitvoeringsProjectSerializer,
+        responses=UitvoeringsProjectDetailSerializer,
+    )
+    def partial_update(self, request, pk=None):
+        project = self.get_object()
+        serializer = UpdateUitvoeringsProjectSerializer(
+            project, data=request.data, partial=True
+        )
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        # Get it again: the number of addresses was counted before the change.
+        return Response(UitvoeringsProjectDetailSerializer(self.get_object()).data)
 
     @extend_schema(methods=["GET"], responses=UitvoeringsAdresSerializer(many=True))
     @extend_schema(
